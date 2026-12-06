@@ -1,0 +1,57 @@
+{
+    "warehouse": "A",
+    "trucks": [
+        {
+            "id": 1,
+            "capacity": 100
+        },
+        {
+            "id": 2,
+            "capacity": 150
+        }
+    ],
+    "orders": [
+        {
+            "id": 1,
+            "destination": "B",
+            "weight": 30
+        },
+        {
+            "id": 2,
+            "destination": "C",
+            "weight": 50
+        },
+        {
+            "id": 3,
+            "destination": "D",
+            "weight": 40
+        }
+    ],
+    "roads": [
+        {
+            "from": "A",
+            "to": "B",
+            "distance": 5
+        },
+        {
+            "from": "A",
+            "to": "C",
+            "distance": 8
+        },
+        {
+            "from": "B",
+            "to": "C",
+            "distance": 3
+        },
+        {
+            "from": "B",
+            "to": "D",
+            "distance": 7
+        },
+        {
+            "from": "C",
+            "to": "D",
+            "distance": 2
+        }
+    ]
+}
