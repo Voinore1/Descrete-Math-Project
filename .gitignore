@@ -17,3 +17,8 @@ ENV/
 # IDE and editors
 .vscode/
 .idea/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+volodya_guide.pdf
