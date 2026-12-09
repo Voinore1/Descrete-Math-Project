@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Оптимальна доставка замовлень — Львів (Нова Пошта)</title>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  />
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    crossorigin=""
+  ></script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    #map {
+      width: 100%;
+      height: 100%;
+    }
+    .summary-panel {
+      position: fixed;
+      top: 14px;
+      left: 56px;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      padding: 12px 14px;
+      width: 350px;
+      max-height: calc(100vh - 110px);
+      overflow-y: auto;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+      font-size: 13px;
+      color: #1f2937;
+      line-height: 1.4;
+    }
+    .summary-panel h2 {
+      margin: 0 0 4px 0;
+      font-size: 15px;
+      color: #111827;
+    }
+    .summary-meta {
+      font-size: 12px;
+      color: #4b5563;
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .truck-card {
+      margin-bottom: 8px;
+      padding: 7px 9px;
+      border-radius: 7px;
+      background: #f9fafb;
+      border-left: 4px solid #2563eb;
+      transition: box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .truck-card.active {
+      background: #ffffff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+    .truck-title {
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .truck-sub {
+      font-size: 11.5px;
+      color: #4b5563;
+      margin-top: 2px;
+    }
+    .truck-step-line {
+      font-size: 11.5px;
+      margin-top: 5px;
+      padding: 4px 6px;
+      border-radius: 5px;
+      background: #eef2f7;
+      color: #111827;
+      font-weight: 500;
+    }
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      margin-top: 5px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.08s linear;
+    }
+    .totals-box {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #e5e7eb;
+      font-size: 12px;
+    }
+
+    /* Панель керування анімацією */
+    .anim-bar {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: rgba(17, 24, 39, 0.94);
+      color: #f9fafb;
+      padding: 9px 14px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      font-size: 12.5px;
+    }
+    .anim-bar button {
+      border: none;
+      border-radius: 7px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #ffffff;
+      background: #2563eb;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .anim-bar button:hover { background: #1d4ed8; }
+    .anim-bar button:active { transform: scale(0.97); }
+    .anim-bar button.secondary { background: #374151; }
+    .anim-bar button.secondary:hover { background: #4b5563; }
+    .anim-bar select {
+      background: #1f2937;
+      color: #f9fafb;
+      border: 1px solid #4b5563;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 12px;
+    }
+    .anim-label {
+      color: #d1d5db;
+      font-size: 12px;
+    }
+
+    /* Маркери */
+    .stop-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 12px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease, opacity 0.25s ease, box-shadow 0.25s ease;
+    }
+    .stop-badge.pending {
+      opacity: 0.45;
+      transform: scale(0.86);
+    }
+    .stop-badge.visited {
+      opacity: 1;
+      transform: scale(1.06);
+      box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.75), 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+    .warehouse-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: #111827;
+      color: #fbbf24;
+      font-weight: 800;
+      font-size: 14px;
+      border: 2.5px solid #fbbf24;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+    }
+    .truck-mover {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 11.5px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.45);
+      white-space: nowrap;
+    }
+    .graph-node-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2.5px solid #374151;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+    }
+    .graph-node-label {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #1f2937;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <div class="summary-panel" id="summary"></div>
+  <div class="anim-bar">
+    <button id="btnPlay">▶ Старт анімації</button>
+    <button id="btnStep" class="secondary">⏭ +1 крок</button>
+    <button id="btnReset" class="secondary">⏮ Спочатку</button>
+    <span class="anim-label">Швидкість:</span>
+    <select id="speedSelect">
+      <option value="0.6">0.5×</option>
+      <option value="1.2" selected>1×</option>
+      <option value="2.4">2×</option>
+      <option value="4.5">4×</option>
+    </select>
+    <span class="anim-label">Режим:</span>
+    <select id="modeSelect">
+      <option value="parallel" selected>Усі вантажівки разом</option>
+      <option value="sequential">По черзі (1 → 2 → 3)</option>
+    </select>
+  </div>
+
+  <script>
+    const DATA = {"city": "Львів", "algorithm": "mst_approx", "warehouse": {"name": "НП №1 (Склад)", "lat": 49.818754, "lon": 23.92141, "address": "вул. Городоцька, 359 (вантажний хаб)"}, "nodes": [{"name": "НП №1 (Склад)", "lat": 49.818754, "lon": 23.92141, "address": "вул. Городоцька, 359 (вантажний хаб)", "is_warehouse": true, "neighbors": [{"to": "НП №25", "distance": 3.43}, {"to": "НП №85", "distance": 3.05}]}, {"name": "НП №85", "lat": 49.828, "lon": 23.95222, "address": "вул. Городоцька, 224", "is_warehouse": false, "neighbors": [{"to": "НП №1 (Склад)", "distance": 3.05}, {"to": "НП №11", "distance": 3.74}, {"to": "НП №25", "distance": 1.08}]}, {"name": "НП №25", "lat": 49.821727, "lon": 23.95939, "address": "вул. Ряшівська, 13", "is_warehouse": false, "neighbors": [{"to": "НП №1 (Склад)", "distance": 3.43}, {"to": "НП №11", "distance": 3.5}, {"to": "НП №18", "distance": 4.63}, {"to": "НП №85", "distance": 1.08}]}, {"name": "НП №11", "lat": 49.835127, "lon": 23.992405, "address": "вул. Городоцька, 120", "is_warehouse": false, "neighbors": [{"to": "НП №15", "distance": 1.07}, {"to": "НП №25", "distance": 3.5}, {"to": "НП №42", "distance": 4.32}, {"to": "НП №85", "distance": 3.74}]}, {"name": "НП №15", "lat": 49.835134, "lon": 24.004374, "address": "вул. Героїв УПА, 6", "is_warehouse": false, "neighbors": [{"to": "НП №11", "distance": 1.07}, {"to": "НП №18", "distance": 4.34}, {"to": "НП №200", "distance": 4.16}, {"to": "НП №5", "distance": 2.11}]}, {"name": "НП №5", "lat": 49.844108, "lon": 24.02341, "address": "вул. Д. Данилишина, 6", "is_warehouse": false, "neighbors": [{"to": "НП №15", "distance": 2.11}, {"to": "НП №42", "distance": 2.47}, {"to": "НП №7", "distance": 1.56}]}, {"name": "НП №7", "lat": 49.839999, "lon": 24.039576, "address": "вул. Личаківська, 15", "is_warehouse": false, "neighbors": [{"to": "НП №105", "distance": 4.69}, {"to": "НП №2", "distance": 4.09}, {"to": "НП №20", "distance": 3.65}, {"to": "НП №3", "distance": 4.32}, {"to": "НП №5", "distance": 1.56}]}, {"name": "НП №42", "lat": 49.861537, "lon": 24.017828, "address": "просп. В. Чорновола, 67г", "is_warehouse": false, "neighbors": [{"to": "НП №105", "distance": 3.2}, {"to": "НП №11", "distance": 4.32}, {"to": "НП №5", "distance": 2.47}]}, {"name": "НП №105", "lat": 49.873201, "lon": 24.048643, "address": "вул. Гетьмана Мазепи, 37", "is_warehouse": false, "neighbors": [{"to": "НП №2", "distance": 2.43}, {"to": "НП №42", "distance": 3.2}, {"to": "НП №7", "distance": 4.69}]}, {"name": "НП №2", "lat": 49.862107, "lon": 24.069613, "address": "вул. Пластова, 7", "is_warehouse": false, "neighbors": [{"to": "НП №105", "distance": 2.43}, {"to": "НП №20", "distance": 4.84}, {"to": "НП №7", "distance": 4.09}]}, {"name": "НП №20", "lat": 49.827458, "lon": 24.075335, "address": "вул. Медової Печери, 7", "is_warehouse": false, "neighbors": [{"to": "НП №2", "distance": 4.84}, {"to": "НП №3", "distance": 3.4}, {"to": "НП №7", "distance": 3.65}]}, {"name": "НП №18", "lat": 49.803911, "lon": 24.003011, "address": "вул. Наукова, 12а", "is_warehouse": false, "neighbors": [{"to": "НП №15", "distance": 4.34}, {"to": "НП №200", "distance": 1.54}, {"to": "НП №25", "distance": 4.63}, {"to": "НП №57", "distance": 2.4}]}, {"name": "НП №200", "lat": 49.806869, "lon": 24.019513, "address": "вул. Стрийська, 45", "is_warehouse": false, "neighbors": [{"to": "НП №15", "distance": 4.16}, {"to": "НП №18", "distance": 1.54}, {"to": "НП №3", "distance": 2.71}, {"to": "НП №57", "distance": 2.48}]}, {"name": "НП №57", "lat": 49.789109, "lon": 24.016707, "address": "вул. Стрийська, 79", "is_warehouse": false, "neighbors": [{"to": "НП №16", "distance": 3.74}, {"to": "НП №18", "distance": 2.4}, {"to": "НП №200", "distance": 2.48}]}, {"name": "НП №3", "lat": 49.809576, "lon": 24.049397, "address": "вул. Угорська, 22", "is_warehouse": false, "neighbors": [{"to": "НП №16", "distance": 3.07}, {"to": "НП №20", "distance": 3.4}, {"to": "НП №200", "distance": 2.71}, {"to": "НП №7", "distance": 4.32}]}, {"name": "НП №16", "lat": 49.788223, "lon": 24.058339, "address": "просп. Червоної Калини, 76", "is_warehouse": false, "neighbors": [{"to": "НП №3", "distance": 3.07}, {"to": "НП №57", "distance": 3.74}]}], "roads": [{"from": "НП №1 (Склад)", "to": "НП №85", "distance": 3.05, "latlngs": [[49.818754, 23.92141], [49.828, 23.95222]]}, {"from": "НП №1 (Склад)", "to": "НП №25", "distance": 3.43, "latlngs": [[49.818754, 23.92141], [49.821727, 23.95939]]}, {"from": "НП №85", "to": "НП №25", "distance": 1.08, "latlngs": [[49.828, 23.95222], [49.821727, 23.95939]]}, {"from": "НП №85", "to": "НП №11", "distance": 3.74, "latlngs": [[49.828, 23.95222], [49.835127, 23.992405]]}, {"from": "НП №25", "to": "НП №11", "distance": 3.5, "latlngs": [[49.821727, 23.95939], [49.835127, 23.992405]]}, {"from": "НП №25", "to": "НП №18", "distance": 4.63, "latlngs": [[49.821727, 23.95939], [49.803911, 24.003011]]}, {"from": "НП №11", "to": "НП №15", "distance": 1.07, "latlngs": [[49.835127, 23.992405], [49.835134, 24.004374]]}, {"from": "НП №11", "to": "НП №42", "distance": 4.32, "latlngs": [[49.835127, 23.992405], [49.861537, 24.017828]]}, {"from": "НП №15", "to": "НП №5", "distance": 2.11, "latlngs": [[49.835134, 24.004374], [49.844108, 24.02341]]}, {"from": "НП №15", "to": "НП №18", "distance": 4.34, "latlngs": [[49.835134, 24.004374], [49.803911, 24.003011]]}, {"from": "НП №15", "to": "НП №200", "distance": 4.16, "latlngs": [[49.835134, 24.004374], [49.806869, 24.019513]]}, {"from": "НП №5", "to": "НП №7", "distance": 1.56, "latlngs": [[49.844108, 24.02341], [49.839999, 24.039576]]}, {"from": "НП №5", "to": "НП №42", "distance": 2.47, "latlngs": [[49.844108, 24.02341], [49.861537, 24.017828]]}, {"from": "НП №42", "to": "НП №105", "distance": 3.2, "latlngs": [[49.861537, 24.017828], [49.873201, 24.048643]]}, {"from": "НП №105", "to": "НП №2", "distance": 2.43, "latlngs": [[49.873201, 24.048643], [49.862107, 24.069613]]}, {"from": "НП №7", "to": "НП №2", "distance": 4.09, "latlngs": [[49.839999, 24.039576], [49.862107, 24.069613]]}, {"from": "НП №7", "to": "НП №105", "distance": 4.69, "latlngs": [[49.839999, 24.039576], [49.873201, 24.048643]]}, {"from": "НП №7", "to": "НП №20", "distance": 3.65, "latlngs": [[49.839999, 24.039576], [49.827458, 24.075335]]}, {"from": "НП №2", "to": "НП №20", "distance": 4.84, "latlngs": [[49.862107, 24.069613], [49.827458, 24.075335]]}, {"from": "НП №20", "to": "НП №3", "distance": 3.4, "latlngs": [[49.827458, 24.075335], [49.809576, 24.049397]]}, {"from": "НП №7", "to": "НП №3", "distance": 4.32, "latlngs": [[49.839999, 24.039576], [49.809576, 24.049397]]}, {"from": "НП №18", "to": "НП №200", "distance": 1.54, "latlngs": [[49.803911, 24.003011], [49.806869, 24.019513]]}, {"from": "НП №18", "to": "НП №57", "distance": 2.4, "latlngs": [[49.803911, 24.003011], [49.789109, 24.016707]]}, {"from": "НП №200", "to": "НП №57", "distance": 2.48, "latlngs": [[49.806869, 24.019513], [49.789109, 24.016707]]}, {"from": "НП №200", "to": "НП №3", "distance": 2.71, "latlngs": [[49.806869, 24.019513], [49.809576, 24.049397]]}, {"from": "НП №57", "to": "НП №16", "distance": 3.74, "latlngs": [[49.789109, 24.016707], [49.788223, 24.058339]]}, {"from": "НП №3", "to": "НП №16", "distance": 3.07, "latlngs": [[49.809576, 24.049397], [49.788223, 24.058339]]}], "trucks": [{"id": 1, "color": "#2563eb", "capacity": 450, "load": 410, "route": ["НП №1 (Склад)", "НП №11", "НП №5", "НП №2", "НП №200", "НП №1 (Склад)"], "length": 36.17, "mst_lb": 20.85, "one_tree_lb": 30.45, "path_latlngs": [[49.818754, 23.92141], [49.828, 23.95222], [49.835127, 23.992405], [49.835134, 24.004374], [49.844108, 24.02341], [49.839999, 24.039576], [49.862107, 24.069613], [49.827458, 24.075335], [49.809576, 24.049397], [49.806869, 24.019513], [49.803911, 24.003011], [49.821727, 23.95939], [49.818754, 23.92141]], "legs": [{"step": 1, "from": "НП №1 (Склад)", "to": "НП №11", "is_return": false, "distance": 6.79, "nodes": ["НП №1 (Склад)", "НП №85", "НП №11"], "latlngs": [[49.818754, 23.92141], [49.828, 23.95222], [49.835127, 23.992405]]}, {"step": 2, "from": "НП №11", "to": "НП №5", "is_return": false, "distance": 3.18, "nodes": ["НП №11", "НП №15", "НП №5"], "latlngs": [[49.835127, 23.992405], [49.835134, 24.004374], [49.844108, 24.02341]]}, {"step": 3, "from": "НП №5", "to": "НП №2", "is_return": false, "distance": 5.65, "nodes": ["НП №5", "НП №7", "НП №2"], "latlngs": [[49.844108, 24.02341], [49.839999, 24.039576], [49.862107, 24.069613]]}, {"step": 4, "from": "НП №2", "to": "НП №200", "is_return": false, "distance": 10.95, "nodes": ["НП №2", "НП №20", "НП №3", "НП №200"], "latlngs": [[49.862107, 24.069613], [49.827458, 24.075335], [49.809576, 24.049397], [49.806869, 24.019513]]}, {"step": 5, "from": "НП №200", "to": "НП №1 (Склад)", "is_return": true, "distance": 9.6, "nodes": ["НП №200", "НП №18", "НП №25", "НП №1 (Склад)"], "latlngs": [[49.806869, 24.019513], [49.803911, 24.003011], [49.821727, 23.95939], [49.818754, 23.92141]]}], "stops": [{"step": 1, "name": "НП №11", "lat": 49.835127, "lon": 23.992405, "address": "вул. Городоцька, 120", "orders": [{"id": 3, "weight": 95}]}, {"step": 2, "name": "НП №5", "lat": 49.844108, "lon": 24.02341, "address": "вул. Д. Данилишина, 6", "orders": [{"id": 5, "weight": 110}]}, {"step": 3, "name": "НП №2", "lat": 49.862107, "lon": 24.069613, "address": "вул. Пластова, 7", "orders": [{"id": 9, "weight": 105}]}, {"step": 4, "name": "НП №200", "lat": 49.806869, "lon": 24.019513, "address": "вул. Стрийська, 45", "orders": [{"id": 12, "weight": 100}]}], "mst_segments": [{"from": "НП №1 (Склад)", "to": "НП №11", "weight": 6.79, "latlngs": [[49.818754, 23.92141], [49.835127, 23.992405]]}, {"from": "НП №11", "to": "НП №5", "weight": 3.18, "latlngs": [[49.835127, 23.992405], [49.844108, 24.02341]]}, {"from": "НП №11", "to": "НП №200", "weight": 5.23, "latlngs": [[49.835127, 23.992405], [49.806869, 24.019513]]}, {"from": "НП №5", "to": "НП №2", "weight": 5.65, "latlngs": [[49.844108, 24.02341], [49.862107, 24.069613]]}]}, {"id": 2, "color": "#dc2626", "capacity": 400, "load": 400, "route": ["НП №1 (Склад)", "НП №85", "НП №15", "НП №18", "НП №3", "НП №42", "НП №1 (Склад)"], "length": 35.91, "mst_lb": 21.03, "one_tree_lb": 28.89, "path_latlngs": [[49.818754, 23.92141], [49.828, 23.95222], [49.835127, 23.992405], [49.835134, 24.004374], [49.803911, 24.003011], [49.806869, 24.019513], [49.809576, 24.049397], [49.839999, 24.039576], [49.844108, 24.02341], [49.861537, 24.017828], [49.835127, 23.992405], [49.828, 23.95222], [49.818754, 23.92141]], "legs": [{"step": 1, "from": "НП №1 (Склад)", "to": "НП №85", "is_return": false, "distance": 3.05, "nodes": ["НП №1 (Склад)", "НП №85"], "latlngs": [[49.818754, 23.92141], [49.828, 23.95222]]}, {"step": 2, "from": "НП №85", "to": "НП №15", "is_return": false, "distance": 4.81, "nodes": ["НП №85", "НП №11", "НП №15"], "latlngs": [[49.828, 23.95222], [49.835127, 23.992405], [49.835134, 24.004374]]}, {"step": 3, "from": "НП №15", "to": "НП №18", "is_return": false, "distance": 4.34, "nodes": ["НП №15", "НП №18"], "latlngs": [[49.835134, 24.004374], [49.803911, 24.003011]]}, {"step": 4, "from": "НП №18", "to": "НП №3", "is_return": false, "distance": 4.25, "nodes": ["НП №18", "НП №200", "НП №3"], "latlngs": [[49.803911, 24.003011], [49.806869, 24.019513], [49.809576, 24.049397]]}, {"step": 5, "from": "НП №3", "to": "НП №42", "is_return": false, "distance": 8.35, "nodes": ["НП №3", "НП №7", "НП №5", "НП №42"], "latlngs": [[49.809576, 24.049397], [49.839999, 24.039576], [49.844108, 24.02341], [49.861537, 24.017828]]}, {"step": 6, "from": "НП №42", "to": "НП №1 (Склад)", "is_return": true, "distance": 11.11, "nodes": ["НП №42", "НП №11", "НП №85", "НП №1 (Склад)"], "latlngs": [[49.861537, 24.017828], [49.835127, 23.992405], [49.828, 23.95222], [49.818754, 23.92141]]}], "stops": [{"step": 1, "name": "НП №85", "lat": 49.828, "lon": 23.95222, "address": "вул. Городоцька, 224", "orders": [{"id": 1, "weight": 85}]}, {"step": 2, "name": "НП №15", "lat": 49.835134, "lon": 24.004374, "address": "вул. Героїв УПА, 6", "orders": [{"id": 4, "weight": 70}]}, {"step": 3, "name": "НП №18", "lat": 49.803911, "lon": 24.003011, "address": "вул. Наукова, 12а", "orders": [{"id": 11, "weight": 75}]}, {"step": 4, "name": "НП №3", "lat": 49.809576, "lon": 24.049397, "address": "вул. Угорська, 22", "orders": [{"id": 14, "weight": 80}]}, {"step": 5, "name": "НП №42", "lat": 49.861537, "lon": 24.017828, "address": "просп. В. Чорновола, 67г", "orders": [{"id": 7, "weight": 90}]}], "mst_segments": [{"from": "НП №1 (Склад)", "to": "НП №85", "weight": 3.05, "latlngs": [[49.818754, 23.92141], [49.828, 23.95222]]}, {"from": "НП №85", "to": "НП №15", "weight": 4.81, "latlngs": [[49.828, 23.95222], [49.835134, 24.004374]]}, {"from": "НП №15", "to": "НП №18", "weight": 4.34, "latlngs": [[49.835134, 24.004374], [49.803911, 24.003011]]}, {"from": "НП №18", "to": "НП №3", "weight": 4.25, "latlngs": [[49.803911, 24.003011], [49.809576, 24.049397]]}, {"from": "НП №15", "to": "НП №42", "weight": 4.58, "latlngs": [[49.835134, 24.004374], [49.861537, 24.017828]]}]}, {"id": 3, "color": "#16a34a", "capacity": 350, "load": 340, "route": ["НП №1 (Склад)", "НП №25", "НП №57", "НП №16", "НП №20", "НП №7", "НП №105", "НП №1 (Склад)"], "length": 43.32, "mst_lb": 29.01, "one_tree_lb": 39.47, "path_latlngs": [[49.818754, 23.92141], [49.821727, 23.95939], [49.803911, 24.003011], [49.789109, 24.016707], [49.788223, 24.058339], [49.809576, 24.049397], [49.827458, 24.075335], [49.839999, 24.039576], [49.873201, 24.048643], [49.861537, 24.017828], [49.835127, 23.992405], [49.828, 23.95222], [49.818754, 23.92141]], "legs": [{"step": 1, "from": "НП №1 (Склад)", "to": "НП №25", "is_return": false, "distance": 3.43, "nodes": ["НП №1 (Склад)", "НП №25"], "latlngs": [[49.818754, 23.92141], [49.821727, 23.95939]]}, {"step": 2, "from": "НП №25", "to": "НП №57", "is_return": false, "distance": 7.03, "nodes": ["НП №25", "НП №18", "НП №57"], "latlngs": [[49.821727, 23.95939], [49.803911, 24.003011], [49.789109, 24.016707]]}, {"step": 3, "from": "НП №57", "to": "НП №16", "is_return": false, "distance": 3.74, "nodes": ["НП №57", "НП №16"], "latlngs": [[49.789109, 24.016707], [49.788223, 24.058339]]}, {"step": 4, "from": "НП №16", "to": "НП №20", "is_return": false, "distance": 6.47, "nodes": ["НП №16", "НП №3", "НП №20"], "latlngs": [[49.788223, 24.058339], [49.809576, 24.049397], [49.827458, 24.075335]]}, {"step": 5, "from": "НП №20", "to": "НП №7", "is_return": false, "distance": 3.65, "nodes": ["НП №20", "НП №7"], "latlngs": [[49.827458, 24.075335], [49.839999, 24.039576]]}, {"step": 6, "from": "НП №7", "to": "НП №105", "is_return": false, "distance": 4.69, "nodes": ["НП №7", "НП №105"], "latlngs": [[49.839999, 24.039576], [49.873201, 24.048643]]}, {"step": 7, "from": "НП №105", "to": "НП №1 (Склад)", "is_return": true, "distance": 14.31, "nodes": ["НП №105", "НП №42", "НП №11", "НП №85", "НП №1 (Склад)"], "latlngs": [[49.873201, 24.048643], [49.861537, 24.017828], [49.835127, 23.992405], [49.828, 23.95222], [49.818754, 23.92141]]}], "stops": [{"step": 1, "name": "НП №25", "lat": 49.821727, "lon": 23.95939, "address": "вул. Ряшівська, 13", "orders": [{"id": 2, "weight": 65}]}, {"step": 2, "name": "НП №57", "lat": 49.789109, "lon": 24.016707, "address": "вул. Стрийська, 79", "orders": [{"id": 13, "weight": 45}]}, {"step": 3, "name": "НП №16", "lat": 49.788223, "lon": 24.058339, "address": "просп. Червоної Калини, 76", "orders": [{"id": 15, "weight": 65}]}, {"step": 4, "name": "НП №20", "lat": 49.827458, "lon": 24.075335, "address": "вул. Медової Печери, 7", "orders": [{"id": 10, "weight": 50}]}, {"step": 5, "name": "НП №7", "lat": 49.839999, "lon": 24.039576, "address": "вул. Личаківська, 15", "orders": [{"id": 6, "weight": 60}]}, {"step": 6, "name": "НП №105", "lat": 49.873201, "lon": 24.048643, "address": "вул. Гетьмана Мазепи, 37", "orders": [{"id": 8, "weight": 55}]}], "mst_segments": [{"from": "НП №1 (Склад)", "to": "НП №25", "weight": 3.43, "latlngs": [[49.818754, 23.92141], [49.821727, 23.95939]]}, {"from": "НП №25", "to": "НП №57", "weight": 7.03, "latlngs": [[49.821727, 23.95939], [49.789109, 24.016707]]}, {"from": "НП №57", "to": "НП №16", "weight": 3.74, "latlngs": [[49.789109, 24.016707], [49.788223, 24.058339]]}, {"from": "НП №16", "to": "НП №20", "weight": 6.47, "latlngs": [[49.788223, 24.058339], [49.827458, 24.075335]]}, {"from": "НП №20", "to": "НП №7", "weight": 3.65, "latlngs": [[49.827458, 24.075335], [49.839999, 24.039576]]}, {"from": "НП №7", "to": "НП №105", "weight": 4.69, "latlngs": [[49.839999, 24.039576], [49.873201, 24.048643]]}]}], "totals": {"length": 115.4, "mst_lb": 70.89, "one_tree_lb": 98.81}};
+
+    const esriStreetLayer = L.tileLayer(
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+      { maxZoom: 19, attribution: "Tiles &copy; Esri" }
+    );
+
+    const esriGrayLayer = L.tileLayer(
+      "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+      { maxZoom: 16, attribution: "Tiles &copy; Esri" }
+    );
+
+    const osmLayer = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: "&copy; OpenStreetMap contributors"
+    });
+
+    const map = L.map("map", {
+      center: [49.832, 24.015],
+      zoom: 12,
+      layers: [esriStreetLayer]
+    });
+
+    const allBounds = [];
+
+    // 1. Спрощена мережа доріг (ребра графа)
+    const roadsGroup = L.layerGroup();
+    DATA.roads.forEach((road) => {
+      const line = L.polyline(road.latlngs, {
+        color: "#475569",
+        weight: 2.2,
+        opacity: 0.45,
+        dashArray: "5, 6"
+      });
+      line.bindTooltip(`${road.from} ↔ ${road.to}: ${road.distance} км`, { sticky: true });
+      line.addTo(roadsGroup);
+    });
+    roadsGroup.addTo(map);
+
+    // 2. Усі вершини графа на карті з постійними підписами
+    const verticesGroup = L.layerGroup();
+    DATA.nodes.forEach((node) => {
+      const dotIcon = L.divIcon({
+        className: "",
+        html: `<div class="graph-node-dot"></div>`,
+        iconSize: [10, 10],
+        iconAnchor: [5, 5]
+      });
+      const neighborsHtml = node.neighbors
+        .map((n) => `• ${n.to} — ${n.distance} км`)
+        .join("<br/>");
+      const m = L.marker([node.lat, node.lon], { icon: dotIcon, zIndexOffset: 200 });
+      m.bindPopup(
+        `<b>Вершина графа: ${node.name}</b><br/>` +
+        `${node.address}<br/>` +
+        `<i>Координати: ${node.lat.toFixed(5)}, ${node.lon.toFixed(5)}</i>` +
+        `<hr style="margin:5px 0;border:none;border-top:1px solid #e5e7eb;"/>` +
+        `<b>Прямі дороги (${node.neighbors.length}):</b><br/>${neighborsHtml}`
+      );
+      m.bindTooltip(node.name, {
+        permanent: true,
+        direction: "right",
+        offset: [14, 0],
+        className: "graph-node-label"
+      });
+      m.addTo(verticesGroup);
+      allBounds.push([node.lat, node.lon]);
+    });
+    verticesGroup.addTo(map);
+
+    // 3. Шар MST (нижня межа Пріма)
+    const mstGroup = L.layerGroup();
+
+    const overlays = {
+      "Вершини графа (16 точок)": verticesGroup,
+      "Спрощена мережа доріг": roadsGroup,
+      "MST (нижня межа Пріма)": mstGroup
+    };
+
+    // 4. Стан і шари кожної вантажівки для анімації
+    const truckStates = [];
+
+    function distGeo(a, b) {
+      const dLat = b[0] - a[0];
+      const dLon = (b[1] - a[1]) * Math.cos((a[0] * Math.PI) / 180);
+      return Math.sqrt(dLat * dLat + dLon * dLon);
+    }
+
+    function buildLegMetrics(leg) {
+      const pts = leg.latlngs;
+      const segLens = [];
+      let total = 0;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const len = distGeo(pts[i], pts[i + 1]);
+        segLens.push(len);
+        total += len;
+      }
+      return { pts, segLens, total: Math.max(total, 1e-9) };
+    }
+
+    function interpolateAlongLeg(metrics, t) {
+      const clamped = Math.max(0, Math.min(1, t));
+      const target = clamped * metrics.total;
+      let acc = 0;
+      const trail = [metrics.pts[0]];
+      for (let i = 0; i < metrics.segLens.length; i++) {
+        const seg = metrics.segLens[i];
+        if (acc + seg >= target || i === metrics.segLens.length - 1) {
+          const localT = seg > 0 ? Math.max(0, Math.min(1, (target - acc) / seg)) : 1;
+          const p0 = metrics.pts[i];
+          const p1 = metrics.pts[i + 1];
+          const cur = [
+            p0[0] + (p1[0] - p0[0]) * localT,
+            p0[1] + (p1[1] - p0[1]) * localT
+          ];
+          trail.push(cur);
+          return { pos: cur, trail };
+        }
+        acc += seg;
+        trail.push(metrics.pts[i + 1]);
+      }
+      const last = metrics.pts[metrics.pts.length - 1];
+      return { pos: last, trail: metrics.pts.slice() };
+    }
+
+    DATA.trucks.forEach((truck) => {
+      const truckGroup = L.layerGroup();
+
+      // Фоновий повний маршрут (напівпрозорий)
+      const ghostLine = L.polyline(truck.path_latlngs, {
+        color: truck.color,
+        weight: 4,
+        opacity: 0.28
+      });
+      ghostLine.bindPopup(
+        `<b>Вантажівка #${truck.id}</b><br/>` +
+        `Довжина: <b>${truck.length} км</b><br/>` +
+        `Завантаження: ${truck.load} / ${truck.capacity} кг<br/>` +
+        `Маршрут: ${truck.route.join(" → ")}`
+      );
+      ghostLine.addTo(truckGroup);
+
+      // Активний пройдений слід під час анімації
+      const activeLine = L.polyline([], {
+        color: truck.color,
+        weight: 5,
+        opacity: 0.95
+      }).addTo(truckGroup);
+
+      // Маркери зупинок
+      const stopMarkersByStep = {};
+      truck.stops.forEach((stop) => {
+        const icon = L.divIcon({
+          className: "",
+          html: `<div class="stop-badge" id="badge-${truck.id}-${stop.step}" style="background:${truck.color}">${stop.step}</div>`,
+          iconSize: [24, 24],
+          iconAnchor: [12, 12]
+        });
+        const ordersHtml = stop.orders
+          .map((o) => `Замовлення #${o.id} (${o.weight} кг)`)
+          .join("<br/>");
+        const marker = L.marker([stop.lat, stop.lon], { icon, zIndexOffset: 500 });
+        marker.bindPopup(
+          `<b>${stop.name}</b><br/>` +
+          `${stop.address}<br/><hr style="margin:5px 0;border:none;border-top:1px solid #e5e7eb;"/>` +
+          `Вантажівка #${truck.id} · Крок №${stop.step}<br/>` +
+          `${ordersHtml}`
+        );
+        marker.addTo(truckGroup);
+        stopMarkersByStep[stop.step] = marker;
+        allBounds.push([stop.lat, stop.lon]);
+      });
+
+      // Рухома іконка вантажівки
+      const moverIcon = L.divIcon({
+        className: "",
+        html: `<div class="truck-mover" style="background:${truck.color}">🚚 #${truck.id}</div>`,
+        iconSize: [52, 24],
+        iconAnchor: [26, 12]
+      });
+      const mover = L.marker([DATA.warehouse.lat, DATA.warehouse.lon], {
+        icon: moverIcon,
+        zIndexOffset: 900
+      }).addTo(truckGroup);
+
+      // Ребра MST
+      truck.mst_segments.forEach((seg) => {
+        const mstLine = L.polyline(seg.latlngs, {
+          color: truck.color,
+          weight: 2.8,
+          opacity: 0.85,
+          dashArray: "2, 7"
+        });
+        mstLine.bindTooltip(`MST Вантажівка #${truck.id}: ${seg.from} — ${seg.to} (${seg.weight} км)`);
+        mstLine.addTo(mstGroup);
+      });
+
+      truckGroup.addTo(map);
+      overlays[`Вантажівка #${truck.id} (${truck.length} км)`] = truckGroup;
+
+      truckStates.push({
+        truck,
+        legMetrics: truck.legs.map(buildLegMetrics),
+        ghostLine,
+        activeLine,
+        mover,
+        legIdx: 0,
+        legProgress: 0,
+        finished: truck.legs.length === 0
+      });
+    });
+
+    // 5. Склад (депо)
+    const wh = DATA.warehouse;
+    const whIcon = L.divIcon({
+      className: "",
+      html: `<div class="warehouse-badge">S</div>`,
+      iconSize: [32, 32],
+      iconAnchor: [16, 16]
+    });
+    L.marker([wh.lat, wh.lon], { icon: whIcon, zIndexOffset: 1000 })
+      .bindPopup(`<b>${wh.name}</b><br/>${wh.address}<br/><i>Головний склад відправлення</i>`)
+      .addTo(map);
+    allBounds.push([wh.lat, wh.lon]);
+
+    if (allBounds.length > 0) {
+      map.fitBounds(allBounds, { padding: [65, 65] });
+    }
+
+    L.control.layers(
+      {
+        "Карта вулиць (Esri)": esriStreetLayer,
+        "Світла мінімалістична (Esri)": esriGrayLayer,
+        "OpenStreetMap": osmLayer
+      },
+      overlays,
+      { collapsed: false }
+    ).addTo(map);
+
+    // 6. Панель зведення з індикаторами кроків
+    const summaryEl = document.getElementById("summary");
+    const cardsHtml = DATA.trucks.map((t) => `
+      <div class="truck-card" id="card-${t.id}" style="border-left-color:${t.color}">
+        <div class="truck-title">
+          <span>Вантажівка #${t.id}</span>
+          <span>${t.length} км</span>
+        </div>
+        <div class="truck-sub">
+          Зупинок: ${t.stops.length} · Вага: ${t.load}/${t.capacity} кг<br/>
+          MST: ${t.mst_lb} км · 1-дерево: ${t.one_tree_lb} км
+        </div>
+        <div class="truck-step-line" id="step-${t.id}">Готова на складі (крок 0 / ${t.legs.length})</div>
+        <div class="progress-track">
+          <div class="progress-fill" id="prog-${t.id}" style="background:${t.color}"></div>
+        </div>
+      </div>
+    `).join("");
+
+    summaryEl.innerHTML = `
+      <h2>Доставка Нова Пошта · ${DATA.city}</h2>
+      <div class="summary-meta">
+        Склад: <b>${wh.name}</b><br/>
+        Алгоритм: <b>${DATA.algorithm}</b> · Вершин у графі: <b>${DATA.nodes.length}</b>
+      </div>
+      ${cardsHtml}
+      <div class="totals-box">
+        <b>Разом по автопарку:</b> ${DATA.totals.length} км<br/>
+        Сума нижніх меж (MST): ${DATA.totals.mst_lb} км<br/>
+        Сума 1-дерев: ${DATA.totals.one_tree_lb} км
+      </div>
+    `;
+
+    // 7. Логіка анімації
+    let isPlaying = false;
+    let lastTs = null;
+    let rafId = null;
+
+    const btnPlay = document.getElementById("btnPlay");
+    const btnStep = document.getElementById("btnStep");
+    const btnReset = document.getElementById("btnReset");
+    const speedSelect = document.getElementById("speedSelect");
+    const modeSelect = document.getElementById("modeSelect");
+
+    function renderTruckState(st) {
+      const t = st.truck;
+      const totalLegs = t.legs.length;
+      const stepEl = document.getElementById(`step-${t.id}`);
+      const progEl = document.getElementById(`prog-${t.id}`);
+      const cardEl = document.getElementById(`card-${t.id}`);
+
+      // Зібрати пройдений слід
+      const trail = [];
+      let coveredKm = 0;
+
+      for (let i = 0; i < st.legIdx && i < totalLegs; i++) {
+        const pts = t.legs[i].latlngs;
+        if (trail.length === 0) {
+          trail.push(...pts);
+        } else {
+          trail.push(...pts.slice(1));
+        }
+        coveredKm += t.legs[i].distance;
+      }
+
+      let currentPos = [wh.lat, wh.lon];
+      if (!st.finished && st.legIdx < totalLegs) {
+        const leg = t.legs[st.legIdx];
+        const interp = interpolateAlongLeg(st.legMetrics[st.legIdx], st.legProgress);
+        currentPos = interp.pos;
+        if (trail.length === 0) {
+          trail.push(...interp.trail);
+        } else {
+          trail.push(...interp.trail.slice(1));
+        }
+        coveredKm += leg.distance * st.legProgress;
+
+        if (st.legIdx === 0 && st.legProgress === 0) {
+          stepEl.textContent = `Готова на складі (крок 0 / ${totalLegs})`;
+          cardEl.classList.remove("active");
+        } else {
+          const label = leg.is_return ? "Повернення" : `Крок ${leg.step}/${totalLegs}`;
+          stepEl.textContent = `${label}: ${leg.from} → ${leg.to} (${coveredKm.toFixed(1)} / ${t.length} км)`;
+          cardEl.classList.add("active");
+        }
+      } else {
+        currentPos = [wh.lat, wh.lon];
+        coveredKm = t.length;
+        stepEl.textContent = `✓ Завершила маршрут (${t.length} км)`;
+        cardEl.classList.remove("active");
+      }
+
+      st.activeLine.setLatLngs(trail);
+      st.mover.setLatLng(currentPos);
+
+      const pct = t.length > 0 ? Math.min(100, (coveredKm / t.length) * 100) : 100;
+      progEl.style.width = `${pct.toFixed(1)}%`;
+
+      // Оновити бейджі зупинок (відвідані / очікують)
+      t.stops.forEach((stop) => {
+        const el = document.getElementById(`badge-${t.id}-${stop.step}`);
+        if (!el) return;
+        const reached = st.finished || st.legIdx >= stop.step;
+        el.classList.toggle("visited", reached);
+        el.classList.toggle("pending", !reached && (st.legIdx > 0 || st.legProgress > 0 || isPlaying));
+      });
+    }
+
+    function resetAnimation() {
+      isPlaying = false;
+      lastTs = null;
+      if (rafId) cancelAnimationFrame(rafId);
+      btnPlay.textContent = "▶ Старт анімації";
+      truckStates.forEach((st) => {
+        st.legIdx = 0;
+        st.legProgress = 0;
+        st.finished = st.truck.legs.length === 0;
+        renderTruckState(st);
+      });
+    }
+
+    function advanceTruck(st, dtSec, speed) {
+      if (st.finished) return;
+      const leg = st.truck.legs[st.legIdx];
+      // Швидкість пропорційна відстані (~4.5 км/с при 1x)
+      const kmPerSec = 4.5 * speed;
+      const legDuration = Math.max(0.45, leg.distance / kmPerSec);
+      st.legProgress += dtSec / legDuration;
+      if (st.legProgress >= 1) {
+        st.legIdx += 1;
+        st.legProgress = 0;
+        if (st.legIdx >= st.truck.legs.length) {
+          st.finished = true;
+        }
+      }
+    }
+
+    function tick(ts) {
+      if (!isPlaying) return;
+      if (lastTs === null) lastTs = ts;
+      const dtSec = Math.min(0.1, (ts - lastTs) / 1000);
+      lastTs = ts;
+
+      const speed = parseFloat(speedSelect.value);
+      const mode = modeSelect.value;
+
+      if (mode === "sequential") {
+        const current = truckStates.find((s) => !s.finished);
+        if (current) {
+          advanceTruck(current, dtSec, speed);
+          renderTruckState(current);
+        }
+      } else {
+        truckStates.forEach((st) => {
+          advanceTruck(st, dtSec, speed);
+          renderTruckState(st);
+        });
+      }
+
+      if (truckStates.every((s) => s.finished)) {
+        isPlaying = false;
+        btnPlay.textContent = "↻ Повторити";
+        return;
+      }
+      rafId = requestAnimationFrame(tick);
+    }
+
+    btnPlay.addEventListener("click", () => {
+      if (truckStates.every((s) => s.finished)) {
+        resetAnimation();
+      }
+      isPlaying = !isPlaying;
+      if (isPlaying) {
+        lastTs = null;
+        btnPlay.textContent = "⏸ Пауза";
+        truckStates.forEach(renderTruckState);
+        rafId = requestAnimationFrame(tick);
+      } else {
+        btnPlay.textContent = "▶ Продовжити";
+        if (rafId) cancelAnimationFrame(rafId);
+      }
+    });
+
+    btnStep.addEventListener("click", () => {
+      isPlaying = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      btnPlay.textContent = "▶ Продовжити";
+
+      const mode = modeSelect.value;
+      if (mode === "sequential") {
+        const current = truckStates.find((s) => !s.finished);
+        if (current) {
+          current.legIdx += 1;
+          current.legProgress = 0;
+          if (current.legIdx >= current.truck.legs.length) current.finished = true;
+          renderTruckState(current);
+        }
+      } else {
+        truckStates.forEach((st) => {
+          if (!st.finished) {
+            st.legIdx += 1;
+            st.legProgress = 0;
+            if (st.legIdx >= st.truck.legs.length) st.finished = true;
+            renderTruckState(st);
+          }
+        });
+      }
+      if (truckStates.every((s) => s.finished)) {
+        btnPlay.textContent = "↻ Повторити";
+      }
+    });
+
+    btnReset.addEventListener("click", resetAnimation);
+
+    // Початкове відображення
+    resetAnimation();
+  </script>
+</body>
+</html>
