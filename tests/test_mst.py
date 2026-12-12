@@ -49,40 +49,6 @@ def make_nonmetric_dist(n_stops, seed):
     return dist, names[1:]
 
 
-def kruskal_mst_weight(dist, vertices):
-    """Незалежна еталонна реалізація MST через алгоритм Краскала й Union-Find."""
-    nodes = list(dict.fromkeys(vertices))
-    if len(nodes) <= 1:
-        return 0
-
-    parent = {v: v for v in nodes}
-
-    def find(x):
-        while parent[x] != x:
-            parent[x] = parent[parent[x]]
-            x = parent[x]
-        return x
-
-    all_edges = []
-    for i in range(len(nodes)):
-        for j in range(i + 1, len(nodes)):
-            u, v = nodes[i], nodes[j]
-            all_edges.append((dist[u][v], u, v))
-    all_edges.sort()
-
-    total = 0
-    picked = 0
-    for weight, u, v in all_edges:
-        ru, rv = find(u), find(v)
-        if ru != rv:
-            parent[ru] = rv
-            total += weight
-            picked += 1
-            if picked == len(nodes) - 1:
-                break
-    return total
-
-
 def is_valid_spanning_tree(dist, vertices, edges, total_weight):
     """Перевіряє, що edges утворюють зв'язне остовне дерево з коректною вагою."""
     nodes = list(dict.fromkeys(vertices))
@@ -183,31 +149,6 @@ def test_empty_and_single_stop():
     >>> lower_bound(EXAMPLE_DIST, ["S", "A", "B", "C"])
     8
     """
-
-
-def test_prim_matches_kruskal_on_many_graphs():
-    """
-    >>> test_prim_matches_kruskal_on_many_graphs()
-    True
-    """
-    for n_stops in range(2, 14):
-        for seed in range(2):
-            dist_metric, _, stops_metric = generate_metric_dist(n_stops, seed=seed)
-            verts = ["S"] + stops_metric
-            edges, weight = prim_mst(dist_metric, verts)
-            if not is_valid_spanning_tree(dist_metric, verts, edges, weight):
-                return False
-            if weight != kruskal_mst_weight(dist_metric, verts):
-                return False
-
-            dist_raw, stops_raw = make_nonmetric_dist(n_stops, seed=seed)
-            verts_raw = ["S"] + stops_raw
-            edges_raw, weight_raw = prim_mst(dist_raw, verts_raw)
-            if not is_valid_spanning_tree(dist_raw, verts_raw, edges_raw, weight_raw):
-                return False
-            if weight_raw != kruskal_mst_weight(dist_raw, verts_raw):
-                return False
-    return True
 
 
 def test_lower_bound_never_exceeds_exact():

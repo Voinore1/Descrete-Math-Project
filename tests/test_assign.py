@@ -141,6 +141,32 @@ def test_split_too_heavy_with_empty_trucks():
     """
 
 
+def test_both_greedy_and_clark_wright():
+    """
+    >>> test_both_greedy_and_clark_wright()
+    True
+    """
+    data = {
+        "warehouse": "S",
+        "trucks": [{"id": 1, "capacity": 10}, {"id": 2, "capacity": 10}],
+        "orders": [
+            {"id": 1, "destination": "A", "weight": 6},
+            {"id": 2, "destination": "B", "weight": 5},
+            {"id": 3, "destination": "C", "weight": 4},
+        ],
+    }
+    for use_cw in (False, True):
+        order_ids, routes, lengths, unassigned = plan_delivery(
+            data, DIST_ABC, solve_route_exact, using_clark_wright=use_cw
+        )
+        if unassigned != []:
+            return False
+        valid, _ = validate_solution(data, order_ids, routes, lengths, DIST_ABC)
+        if not valid:
+            return False
+    return True
+
+
 if __name__ == "__main__":
     import doctest
 

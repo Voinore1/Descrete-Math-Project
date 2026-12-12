@@ -18,6 +18,7 @@ from validator import validate_solution
 from visualize import visualize_graph
 
 ALGORITHM_ORDER = ["exact", "brute", "heldkarp", "mst_approx", "nn", "ant"]
+ASSIGN_METHODS = ["clark_wright", "greedy"]
 
 
 def make_solver(algorithm_name, ant_params=None):
@@ -115,7 +116,7 @@ def compute_bounds(data, matrix, truck_routes):
     return mst_bounds, one_tree_bounds
 
 
-def run_compare(data, matrix, ant_params, include_bounds=True):
+def run_compare(data, matrix, ant_params, include_bounds=True, using_clark_wright=True):
     """Проганяє всі алгоритми маршрутизації та формує порівняльну таблицю."""
     rows = []
     for algo in ALGORITHM_ORDER:
@@ -123,7 +124,7 @@ def run_compare(data, matrix, ant_params, include_bounds=True):
         start = time.perf_counter()
         try:
             truck_order_ids, truck_routes, truck_lengths, unassigned_ids = plan_delivery(
-                data, matrix, solver
+                data, matrix, solver, using_clark_wright=using_clark_wright
             )
         except ValueError as exc:
             elapsed_ms = (time.perf_counter() - start) * 1000.0
@@ -211,8 +212,9 @@ def build_argument_parser():
     examples = (
         "Приклади використання:\n"
         "  python3 main.py tests/data/example.json --algorithm exact\n"
-        "  python3 main.py tests/data/lviv_novaposhta.json --algorithm ant --map lviv_routes_map.png\n"
+        "  python3 main.py tests/data/lviv_novaposhta.json --algorithm ant --map results/lviv_routes_map.png\n"
         "  python3 main.py tests/data/lviv_large.json --compare -o result.json\n"
+        "  python3 main.py tests/data/lviv_novaposhta.json --algorithm exact --assign greedy\n"
         "  python3 main.py tests/data/lviv_novaposhta.json -a ant --ants 30 --iterations 150 --beta 3.5\n"
         "  python3 main.py tests/data/example.json --trucks 120 150 --warehouse A --strict"
     )
@@ -230,6 +232,12 @@ def build_argument_parser():
         choices=ALGORITHM_ORDER,
         default="nn",
         help="Алгоритм маршрутизації (типово: nn).",
+    )
+    core.add_argument(
+        "--assign",
+        choices=ASSIGN_METHODS,
+        default="clark_wright",
+        help="Метод розподілу замовлень по вантажівках (типово: clark_wright).",
     )
     core.add_argument(
         "--compare",
@@ -372,16 +380,17 @@ def main():
         f"Вантажівок: {len(data['trucks'])} | Замовлень: {len(data['orders'])}"
     )
     print(f"Матриця відстаней (Дейкстра): {dijkstra_ms:.2f} мс")
-    print("Обраний алгоритм:", args.algorithm)
+    print(f"Обраний алгоритм: {args.algorithm} | Розподіл: {args.assign}")
 
     if args.matrix:
         print_distance_matrix(matrix)
 
+    use_cw = args.assign == "clark_wright"
     solver = make_solver(args.algorithm, ant_params=ant_params)
     start_time = time.perf_counter()
     try:
         truck_order_ids, truck_routes, truck_lengths, unassigned_ids = plan_delivery(
-            data, matrix, solver
+            data, matrix, solver, using_clark_wright=use_cw
         )
     except ValueError as exc:
         print(f"Помилка побудови маршруту: {exc}")
@@ -445,7 +454,11 @@ def main():
     compare_rows = None
     if args.compare:
         compare_rows = run_compare(
-            data, matrix, ant_params=ant_params, include_bounds=include_bounds
+            data,
+            matrix,
+            ant_params=ant_params,
+            include_bounds=include_bounds,
+            using_clark_wright=use_cw,
         )
         print_compare_table(compare_rows, include_bounds=include_bounds)
 
@@ -454,6 +467,7 @@ def main():
             "file": args.file,
             "warehouse": data["warehouse"],
             "algorithm": args.algorithm,
+            "assign": args.assign,
             "dijkstra_ms": round(dijkstra_ms, 3),
             "elapsed_ms": round(elapsed_ms, 3),
             "total_length": round(total_length, 4),
@@ -489,7 +503,7 @@ def main():
                 truck_order_ids=truck_order_ids,
                 truck_routes=truck_routes,
                 truck_lengths=truck_lengths,
-                algorithm_name=args.algorithm,
+                algorithm_name=f"{args.algorithm} ({args.assign})",
                 output_path=args.map,
             )
             print(f"Карту маршрутів збережено у: {saved_path}")

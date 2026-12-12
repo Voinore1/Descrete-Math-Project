@@ -285,6 +285,26 @@ def test_main_cli_compare_output_ant_params_and_strict():
         if payload["algorithm"] != "ant" or payload["valid"] is not True:
             return False
 
+    proc_greedy = subprocess.run(
+        [sys.executable, "main.py", "tests/data/lviv_novaposhta.json", "--algorithm", "exact", "--assign", "greedy"],
+        cwd=str(ROOT),
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if proc_greedy.returncode != 0 or "Валідатор: OK" not in proc_greedy.stdout or "112.59" not in proc_greedy.stdout:
+        return False
+
+    proc_cw = subprocess.run(
+        [sys.executable, "main.py", "tests/data/lviv_novaposhta.json", "--algorithm", "exact", "--assign", "clark_wright"],
+        cwd=str(ROOT),
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if proc_cw.returncode != 0 or "Валідатор: OK" not in proc_cw.stdout or "88.69" not in proc_cw.stdout:
+        return False
+
     proc_strict = subprocess.run(
         [sys.executable, "main.py", "tests/data/example.json", "--trucks", "50", "--strict"],
         cwd=str(ROOT),

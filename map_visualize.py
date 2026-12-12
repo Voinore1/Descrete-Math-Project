@@ -112,7 +112,7 @@ def generate_map_image(
     truck_routes,
     truck_lengths,
     algorithm_name="exact",
-    output_path="lviv_routes_map.png",
+    output_path="results/lviv_routes_map.png",
     show=False,
 ):
     """Будує карту маршрутів на фоні Львова зі зведенням по вантажівках та зберігає у PNG."""
@@ -615,8 +615,9 @@ def generate_map_image(
 def run_and_visualize(
     file_path="tests/data/lviv_novaposhta.json",
     algorithm="exact",
-    output_path="lviv_routes_map.png",
+    output_path="results/lviv_routes_map.png",
     show=False,
+    assign="clark_wright",
 ):
     """Запускає маршрутизацію та будує карту."""
     data, error = read_input(file_path)
@@ -628,13 +629,13 @@ def run_and_visualize(
     solver = get_solver(algorithm)
 
     truck_order_ids, truck_routes, truck_lengths, unassigned = plan_delivery(
-        data, dist, solver
+        data, dist, solver, using_clark_wright=(assign == "clark_wright")
     )
     is_valid, messages = validate_solution(
         data, truck_order_ids, truck_routes, truck_lengths, dist
     )
 
-    print(f"Алгоритм: {algorithm} | Сумарна довжина: {sum(truck_lengths.values()):.2f} км")
+    print(f"Алгоритм: {algorithm} ({assign}) | Сумарна довжина: {sum(truck_lengths.values()):.2f} км")
     print("Валідатор:", "OK" if is_valid else "ПОМИЛКИ", "—", "; ".join(messages))
 
     saved_path = generate_map_image(
@@ -644,7 +645,7 @@ def run_and_visualize(
         truck_order_ids=truck_order_ids,
         truck_routes=truck_routes,
         truck_lengths=truck_lengths,
-        algorithm_name=algorithm,
+        algorithm_name=f"{algorithm} ({assign})",
         output_path=output_path,
         show=show,
     )
@@ -668,10 +669,22 @@ def main():
         help="Шлях до JSON-файлу з координатами",
     )
     parser.add_argument("--algorithm", default="exact", help="Алгоритм маршруту")
-    parser.add_argument("--output", default="lviv_routes_map.png", help="Вихідний PNG-файл")
+    parser.add_argument(
+        "--assign",
+        choices=["clark_wright", "greedy"],
+        default="clark_wright",
+        help="Метод розподілу замовлень: clark_wright або greedy",
+    )
+    parser.add_argument("--output", default="results/lviv_routes_map.png", help="Вихідний PNG-файл")
     parser.add_argument("--show", action="store_true", help="Показати вікно matplotlib")
     args = parser.parse_args()
-    run_and_visualize(args.file, algorithm=args.algorithm, output_path=args.output, show=args.show)
+    run_and_visualize(
+        args.file,
+        algorithm=args.algorithm,
+        output_path=args.output,
+        show=args.show,
+        assign=args.assign,
+    )
 
 
 if __name__ == "__main__":

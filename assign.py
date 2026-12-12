@@ -23,6 +23,8 @@ def split_too_heavy(
     >>> split_too_heavy([("A", 15)], [10, 15])
     ([0], [])
     """
+    if not truck_capacities:
+        return ([], list(range(len(all_orders))))
     max_cap = max(truck_capacities)
     okay_orders_ind = []
     too_heavy_orders_ind = []
@@ -310,7 +312,7 @@ def get_destinations_one_truck(
 
 
 def plan_delivery(
-    data: dict, dist: Dist, build_route: RouteBuilder, using_clark_wright: bool
+    data: dict, dist: Dist, build_route: RouteBuilder, using_clark_wright: bool = True
 ) -> tuple[dict[int, list[int]], dict[int, list[str]], dict[int, int], list[int]]:
     """
     Розподіляє замовлення по вантажівках і будує маршрут кожної вантажівки.

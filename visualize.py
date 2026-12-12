@@ -1,6 +1,7 @@
 """Проста візуалізація графа міста за допомогою matplotlib."""
 
 import math
+from pathlib import Path
 
 
 def visualize_graph(graph, route=None, output_path=None):
@@ -65,7 +66,9 @@ def visualize_graph(graph, route=None, output_path=None):
     plt.axis("equal")
     plt.axis("off")
     if output_path is not None:
-        plt.savefig(output_path, dpi=150, bbox_inches="tight")
+        out = Path(output_path)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        plt.savefig(out, dpi=150, bbox_inches="tight")
         plt.close()
     else:
         plt.show()
