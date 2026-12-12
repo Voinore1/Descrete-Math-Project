@@ -3,10 +3,11 @@
 import math
 
 
-def visualize_graph(graph, route=None):
+def visualize_graph(graph, route=None, output_path=None):
     """
     Малює вершини та дороги.
     route може бути списком, наприклад ["A", "B", "C", "A"].
+    Якщо вказано output_path, зберігає графік у файл замість показу вікна.
     """
     try:
         import matplotlib.pyplot as plt
@@ -63,4 +64,8 @@ def visualize_graph(graph, route=None):
     plt.title("Граф міста")
     plt.axis("equal")
     plt.axis("off")
-    plt.show()
+    if output_path is not None:
+        plt.savefig(output_path, dpi=150, bbox_inches="tight")
+        plt.close()
+    else:
+        plt.show()

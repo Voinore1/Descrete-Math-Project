@@ -1,8 +1,7 @@
 """Бенчмарк точності й часу роботи алгоритмів маршрутизації та побудова графіків.
 
 Модуль порівнює повний перебір, метод Хелда–Карпа, нижні межі Пріма (MST та 1-дерево),
-наближення MST x2, а за наявності файлу heuristics.py автоматично підхоплює
-найближчого сусіда (NN) і мурашиний алгоритм (Ant).
+наближення MST x2.
 """
 
 import argparse
@@ -11,12 +10,8 @@ import time
 
 from exact import BRUTE_MAX, HELD_KARP_MAX, solve_route_brute, solve_route_heldkarp
 from mst import lower_bound, one_tree_lower_bound, solve_route_mst_approx
+from heuristics import solve_route_ant, solve_route_nn
 
-try:
-    from heuristics import solve_route_ant, solve_route_nn
-except ImportError:
-    solve_route_nn = None
-    solve_route_ant = None
 
 
 def generate_metric_dist(n_stops, seed=0):
@@ -170,7 +165,7 @@ def run_benchmark(sizes=None, trials=3, seed=42):
     return results
 
 
-def _fmt_ms(val):
+def format_ms(val):
     if val is None:
         return "—"
     if val < 0.01:
@@ -180,13 +175,13 @@ def _fmt_ms(val):
     return f"{val:.1f}"
 
 
-def _fmt_num(val):
+def format_num(val):
     if val is None:
         return "—"
     return f"{val:.1f}"
 
 
-def _fmt_pct(val):
+def format_pct(val):
     if val is None:
         return "—"
     return f"{val:.1f}%"
@@ -233,31 +228,31 @@ def format_table(results):
     for r in results:
         line = [
             str(r["n"]),
-            _fmt_ms(r["brute_ms"]),
-            _fmt_ms(r["heldkarp_ms"]),
-            _fmt_ms(r["mst_lb_ms"]),
-            _fmt_ms(r["mst_approx_ms"]),
+            format_ms(r["brute_ms"]),
+            format_ms(r["heldkarp_ms"]),
+            format_ms(r["mst_lb_ms"]),
+            format_ms(r["mst_approx_ms"]),
         ]
         if has_nn:
-            line.append(_fmt_ms(r.get("nn_ms")))
+            line.append(format_ms(r.get("nn_ms")))
         if has_ant:
-            line.append(_fmt_ms(r.get("ant_ms")))
+            line.append(format_ms(r.get("ant_ms")))
 
         line.extend([
-            _fmt_num(r["mst_lb_len"]),
-            _fmt_num(r["one_tree_lb_len"]),
-            _fmt_num(r["exact_len"]),
-            _fmt_num(r["mst_approx_len"]),
+            format_num(r["mst_lb_len"]),
+            format_num(r["one_tree_lb_len"]),
+            format_num(r["exact_len"]),
+            format_num(r["mst_approx_len"]),
         ])
         if has_nn:
-            line.append(_fmt_num(r.get("nn_len")))
+            line.append(format_num(r.get("nn_len")))
         if has_ant:
-            line.append(_fmt_num(r.get("ant_len")))
+            line.append(format_num(r.get("ant_len")))
 
         line.extend([
-            _fmt_pct(r["lb_pct_of_exact"]),
-            _fmt_pct(r["one_tree_pct_of_exact"]),
-            _fmt_pct(r["approx_gap_pct"]),
+            format_pct(r["lb_pct_of_exact"]),
+            format_pct(r["one_tree_pct_of_exact"]),
+            format_pct(r["approx_gap_pct"]),
         ])
         rows.append(line)
 
@@ -273,7 +268,7 @@ def format_table(results):
     return "\n".join(lines)
 
 
-def plot_benchmark(results, output_path="benchmark_results.png"):
+def plot_benchmark(results, output_path="benchmark_results.png", trials=None):
     """Будує два графіки (час роботи та довжина/межі) і зберігає їх у файл."""
     import matplotlib
     matplotlib.use("Agg")
@@ -353,12 +348,12 @@ def plot_benchmark(results, output_path="benchmark_results.png"):
         color="#b91c1c",
         linestyle=":",
         linewidth=1.6,
-        label="Ліміт ментора (3000 мс)",
+        label="Обмеження часу виконання (3 с)",
     )
     ax_time.set_yscale("log")
     ax_time.set_title("Час роботи алгоритмів (лог-шкала)", fontsize=11.5, fontweight="bold")
-    ax_time.set_xlabel("Кількість зупинок (n)", fontsize=10)
-    ax_time.set_ylabel("Середній час (мс)", fontsize=10)
+    ax_time.set_xlabel("Кількість зупинок вантажівки (n)", fontsize=10)
+    ax_time.set_ylabel("Середній час виконання (мс)", fontsize=10)
     ax_time.set_xticks(ns)
     ax_time.grid(True, which="both", linestyle="--", alpha=0.35)
     ax_time.legend(fontsize=8.2, loc="upper left")
@@ -437,14 +432,27 @@ def plot_benchmark(results, output_path="benchmark_results.png"):
             label="Мурашиний (Ant)",
         )
 
-    ax_len.set_title("Довжина маршруту та нижні межі", fontsize=11.5, fontweight="bold")
-    ax_len.set_xlabel("Кількість зупинок (n)", fontsize=10)
-    ax_len.set_ylabel("Середня довжина", fontsize=10)
+    ax_len.set_title("Довжина замкнутого маршруту та нижні межі", fontsize=11.5, fontweight="bold")
+    ax_len.set_xlabel("Кількість зупинок вантажівки (n)", fontsize=10)
+    ax_len.set_ylabel("Середня сумарна довжина маршруту (ум. од.)", fontsize=10)
     ax_len.set_xticks(ns)
     ax_len.grid(True, linestyle="--", alpha=0.35)
     ax_len.legend(fontsize=8.2, loc="upper left")
 
-    fig.tight_layout(pad=2.0)
+    if trials is not None:
+        fig.suptitle(
+            f"Порівняння алгоритмів маршрутизації (склад → n зупинок → склад; середнє по {trials} випадкових графах)",
+            fontsize=12.5,
+            fontweight="bold",
+        )
+    else:
+        fig.suptitle(
+            "Порівняння алгоритмів маршрутизації (склад → n зупинок → склад)",
+            fontsize=12.5,
+            fontweight="bold",
+        )
+
+    fig.tight_layout(rect=(0, 0, 1, 0.93), pad=2.0)
     fig.savefig(output_path, dpi=180, bbox_inches="tight")
     plt.close(fig)
     return output_path
@@ -474,7 +482,7 @@ def main():
     print(format_table(results))
 
     if not args.no_plot:
-        path = plot_benchmark(results, output_path=args.output)
+        path = plot_benchmark(results, output_path=args.output, trials=args.trials)
         print(f"\nГрафік збережено у: {path}")
 
 

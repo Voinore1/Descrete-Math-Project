@@ -1,6 +1,17 @@
 """Читання та проста перевірка вхідних даних."""
 
 import json
+import math
+
+
+def is_positive_number(value):
+    """Перевіряє, що значення є скінченним додатним числом (не bool)."""
+    return (
+        not isinstance(value, bool)
+        and isinstance(value, (int, float))
+        and math.isfinite(value)
+        and value > 0
+    )
 
 
 def read_input(file_path):
@@ -48,7 +59,7 @@ def validate_input(data):
             return "Кожна вантажівка має бути записана як об'єкт."
         if "id" not in truck or "capacity" not in truck:
             return "У кожної вантажівки мають бути id та capacity."
-        if not isinstance(truck["capacity"], (int, float)) or truck["capacity"] <= 0:
+        if not is_positive_number(truck["capacity"]):
             return "Вантажопідйомність має бути додатним числом."
         if truck["id"] in truck_ids:
             return "Ідентифікатори вантажівок мають бути різними."
@@ -62,7 +73,9 @@ def validate_input(data):
             return "У кожного замовлення мають бути id, destination та weight."
         if not isinstance(order["destination"], str) or order["destination"] == "":
             return "Пункт призначення має бути непорожнім рядком."
-        if not isinstance(order["weight"], (int, float)) or order["weight"] <= 0:
+        if order["destination"] == data["warehouse"]:
+            return "Пункт призначення замовлення не може збігатися зі складом."
+        if not is_positive_number(order["weight"]):
             return "Вага замовлення має бути додатним числом."
         if order["id"] in order_ids:
             return "Ідентифікатори замовлень мають бути різними."
@@ -75,9 +88,11 @@ def validate_input(data):
             return "У кожної дороги мають бути from, to та distance."
         if not isinstance(road["from"], str) or not isinstance(road["to"], str):
             return "Назви пунктів на дорозі мають бути рядками."
+        if road["from"] == "" or road["to"] == "":
+            return "Назви пунктів на дорозі мають бути непорожніми рядками."
         if road["from"] == road["to"]:
             return "Дорога не може з'єднувати пункт із самим собою."
-        if not isinstance(road["distance"], (int, float)) or road["distance"] <= 0:
+        if not is_positive_number(road["distance"]):
             return "Відстань дороги має бути додатним числом."
 
     return ""

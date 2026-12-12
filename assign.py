@@ -3,7 +3,7 @@
 from collections.abc import Callable
 from exact import solve_route_exact
 
-Order = tuple[str, int]
+Order = tuple[str, int | float]
 # кожне замовлення (пункт призначення, вага)
 Dist = dict[str, dict[str, float]]
 RouteBuilder = Callable[[Dist, str, list[str]], tuple[list[str], float]]
@@ -12,7 +12,7 @@ RouteBuilder = Callable[[Dist, str, list[str]], tuple[list[str], float]]
 
 def split_too_heavy(
     all_orders: list[Order],
-    truck_capacities: list[int],
+    truck_capacities: list[int | float],
 ) -> tuple[list[int], list[int]]:
     """
     Ділить замовлення на ті, що можна відвезти, і занадто важкі
@@ -23,6 +23,8 @@ def split_too_heavy(
     >>> split_too_heavy([("A", 15)], [10, 15])
     ([0], [])
     """
+    if not truck_capacities:
+        return ([], list(range(len(all_orders))))
     max_cap = max(truck_capacities)
     okay_orders_ind = []
     too_heavy_orders_ind = []
@@ -35,7 +37,7 @@ def split_too_heavy(
 
 
 def assign_greedy(
-    all_orders: list[Order], orders_ind: list[int], truck_capacities: list[int]
+    all_orders: list[Order], orders_ind: list[int], truck_capacities: list[int | float]
 ) -> tuple[list[list[int]], list[int]]:
     """
     Жадібний розподіл замовлень по вантажівках за вагою.
@@ -91,14 +93,11 @@ def get_destinations_one_truck(all_orders: list[Order], order_per_truck: list[in
     return sorted(destinations)
 
 
-### чи передаємо max stops?
-### вага float чи int
-
 def plan_delivery(
     data: dict,
     dist: Dist,
     build_route: RouteBuilder
-) -> tuple[dict[int, list[int]], dict[int, list[str]], dict[int, int], list[int]]:
+) -> tuple[dict[int, list[int]], dict[int, list[str]], dict[int, float], list[int]]:
     """
     Розподіляє замовлення по вантажівках і будує маршрут кожної вантажівки.
 
@@ -158,7 +157,7 @@ def plan_delivery(
         truck_order_ids[truck["id"]] = [data["orders"][ind]["id"] for ind in order_per_truck]
         truck_routes[truck["id"]] = route_lst
         truck_lengths[truck["id"]] = route_length
-    unassigned_orders_id = [data["orders"][ind]["id"] for ind in failed_loads +too_heavy_orders_ind]
+    unassigned_orders_id = [data["orders"][ind]["id"] for ind in failed_loads + too_heavy_orders_ind]
     return (truck_order_ids, truck_routes, truck_lengths, unassigned_orders_id)
 
 

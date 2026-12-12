@@ -1,12 +1,16 @@
+import sys
 import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from exact import route_length, solve_route_brute, solve_route_heldkarp
-from heuristics import solve_route_nn, solve_route_ant
+from heuristics import solve_route_ant, solve_route_nn
 
 FAST_SOLVERS = [solve_route_nn, solve_route_ant]
 
-# Приклад з угоди команди: після Дейкстри з доріг S-A=4, S-B=2, A-B=1,
-# A-C=5, B-C=8 виходить така повна таблиця відстаней.
 EXAMPLE_DIST = {
     "S": {"S": 0, "A": 3, "B": 2, "C": 8},
     "A": {"S": 3, "A": 0, "B": 1, "C": 5},
@@ -14,8 +18,8 @@ EXAMPLE_DIST = {
     "C": {"S": 8, "A": 5, "B": 6, "C": 0},
 }
 
-_NAMES = ["S", "A", "B", "C", "D", "E", "F", "G"]
-_ROWS = [
+NAMES = ["S", "A", "B", "C", "D", "E", "F", "G"]
+ROWS = [
     [0, 4, 7, 9, 8, 5, 9, 11],
     [4, 0, 3, 5, 8, 9, 13, 15],
     [7, 3, 0, 2, 5, 8, 10, 12],
@@ -27,12 +31,10 @@ _ROWS = [
 ]
 OTHER_DIST = {}
 for _i in range(8):
-    OTHER_DIST[_NAMES[_i]] = {}
+    OTHER_DIST[NAMES[_i]] = {}
     for _j in range(8):
-        OTHER_DIST[_NAMES[_i]][_NAMES[_j]] = _ROWS[_i][_j]
+        OTHER_DIST[NAMES[_i]][NAMES[_j]] = ROWS[_i][_j]
 
-# Контрприклад: точки на сітці S=(0,0), A=(1,0), B=(1,5), C=(-1,0),
-# відстань манхеттенська. nn дає 16, оптимум 14.
 COUNTER_DIST = {
     "S": {"S": 0, "A": 1, "B": 6, "C": 1},
     "A": {"S": 1, "A": 0, "B": 5, "C": 2},
@@ -62,107 +64,181 @@ def make_dist(n_stops, seed):
     return dist, names[1:]
 
 
-def check_route(dist, depot, stops, route, length):
+def is_valid_route(dist, depot, stops, route, length):
     """Перевіряє, що маршрут допустимий і довжина пораховано правильно."""
-    assert route[0] == depot
-    assert route[-1] == depot
-    assert sorted(route[1:-1]) == sorted(stops)   # кожна зупинка рівно раз
-    assert isinstance(length, int)
-    assert length == route_length(dist, route)
+    return (
+        route[0] == depot
+        and route[-1] == depot
+        and sorted(route[1:-1]) == sorted(stops)
+        and isinstance(length, (int, float))
+        and not isinstance(length, bool)
+        and length == route_length(dist, route)
+    )
 
 
 def test_example_length_is_16():
+    """
+    >>> test_example_length_is_16()
+    True
+    """
     for solver in FAST_SOLVERS:
         route, length = solver(EXAMPLE_DIST, "S", ["A", "B", "C"])
-        assert length == 16
-        check_route(EXAMPLE_DIST, "S", ["A", "B", "C"], route, length)
+        if length != 16 or not is_valid_route(EXAMPLE_DIST, "S", ["A", "B", "C"], route, length):
+            return False
+    return True
 
 
-def test_no_stops():
-    for solver in FAST_SOLVERS:
-        assert solver(EXAMPLE_DIST, "S", []) == (["S", "S"], 0)
-
-
-def test_one_stop():
-    for solver in FAST_SOLVERS:
-        assert solver(EXAMPLE_DIST, "S", ["C"]) == (["S", "C", "S"], 16)
+def test_no_and_one_stop():
+    """
+    >>> [solver(EXAMPLE_DIST, "S", []) for solver in FAST_SOLVERS]
+    [(['S', 'S'], 0), (['S', 'S'], 0)]
+    >>> [solver(EXAMPLE_DIST, "S", ["C"]) for solver in FAST_SOLVERS]
+    [(['S', 'C', 'S'], 16), (['S', 'C', 'S'], 16)]
+    """
 
 
 def test_other_example_trucks():
-    # оптимальні довжини 21 і 22.
+    """
+    >>> test_other_example_trucks()
+    True
+    """
     for solver in FAST_SOLVERS:
         for stops, expected in [(["A", "B", "C", "D"], 21), (["E", "F", "G"], 22)]:
             route, length = solver(OTHER_DIST, "S", stops)
-            check_route(OTHER_DIST, "S", stops, route, length)
-            assert length == expected
+            if not is_valid_route(OTHER_DIST, "S", stops, route, length) or length != expected:
+                return False
+    return True
 
 
 def test_routes_are_valid_on_random_tables():
+    """
+    >>> test_routes_are_valid_on_random_tables()
+    True
+    """
     for solver in FAST_SOLVERS:
         for n_stops in [2, 5, 8, 11]:
             for seed in range(5):
                 dist, stops = make_dist(n_stops, seed)
                 route, length = solver(dist, "S", stops)
-                check_route(dist, "S", stops, route, length)
+                if not is_valid_route(dist, "S", stops, route, length):
+                    return False
+    return True
 
 
 def test_input_list_is_not_changed():
+    """
+    >>> test_input_list_is_not_changed()
+    True
+    """
     for solver in FAST_SOLVERS:
         dist, stops = make_dist(8, 3)
         copy = list(stops)
         solver(dist, "S", stops)
-        assert stops == copy
+        if stops != copy:
+            return False
+    return True
 
 
-def test_nn_is_not_exact():
-    # Контрприклад: nn помиляється, оптимум коротший.
-    stops = ["A", "B", "C"]
-    assert solve_route_nn(COUNTER_DIST, "S", stops)[1] == 16
-    assert solve_route_brute(COUNTER_DIST, "S", stops)[1] == 14
-
-
-def test_ant_finds_optimum_on_counterexample():
-    stops = ["A", "B", "C"]
-    assert solve_route_ant(COUNTER_DIST, "S", stops)[1] == 14
+def test_nn_and_ant_on_counterexample():
+    """
+    >>> solve_route_nn(COUNTER_DIST, "S", ["A", "B", "C"])[1]
+    16
+    >>> solve_route_brute(COUNTER_DIST, "S", ["A", "B", "C"])[1]
+    14
+    >>> solve_route_ant(COUNTER_DIST, "S", ["A", "B", "C"])[1]
+    14
+    """
 
 
 def test_ant_is_not_worse_than_nn():
+    """
+    >>> test_ant_is_not_worse_than_nn()
+    True
+    """
     for n_stops in [5, 9, 11]:
         for seed in range(5):
             dist, stops = make_dist(n_stops, seed)
             nn_length = solve_route_nn(dist, "S", stops)[1]
             ant_length = solve_route_ant(dist, "S", stops)[1]
-            assert ant_length <= nn_length
+            if ant_length > nn_length:
+                return False
+    return True
 
 
-def test_ant_gives_same_result_every_time():
-    dist, stops = make_dist(8, 7)
-    assert solve_route_ant(dist, "S", stops) == solve_route_ant(dist, "S", stops)
+def test_ant_determinism():
+    """
+    >>> dist8, stops8 = make_dist(8, 7)
+    >>> solve_route_ant(dist8, "S", stops8) == solve_route_ant(dist8, "S", stops8)
+    True
+    """
 
 
 def test_fast_algorithms_are_not_better_than_optimum():
-    # Евристика не може бути коротшою за точний розв'язок.
+    """
+    >>> test_fast_algorithms_are_not_better_than_optimum()
+    True
+    """
     for n_stops in [4, 7, 10]:
         for seed in range(5):
             dist, stops = make_dist(n_stops, seed)
             optimum = solve_route_heldkarp(dist, "S", stops)[1]
             for solver in FAST_SOLVERS:
-                assert solver(dist, "S", stops)[1] >= optimum
+                if solver(dist, "S", stops)[1] < optimum:
+                    return False
+    return True
 
 
 def test_fast_algorithms_work_for_20_stops():
-    # Точні алгоритми тут зупинилися б з ValueError, а швидкі працюють.
+    """
+    >>> test_fast_algorithms_work_for_20_stops()
+    True
+    """
     dist, stops = make_dist(20, 2)
     for solver in FAST_SOLVERS:
         route, length = solver(dist, "S", stops)
-        check_route(dist, "S", stops, route, length)
+        if not is_valid_route(dist, "S", stops, route, length):
+            return False
+    return True
 
 
 def test_twelve_stops_under_3_seconds():
+    """
+    >>> test_twelve_stops_under_3_seconds()
+    True
+    """
     dist, stops = make_dist(12, 7)
     for solver in FAST_SOLVERS:
         start = time.time()
         route, length = solver(dist, "S", stops)
         elapsed = time.time() - start
-        check_route(dist, "S", stops, route, length)
-        assert elapsed < 3
+        if not is_valid_route(dist, "S", stops, route, length) or elapsed >= 3:
+            return False
+    return True
+
+
+def test_float_distances_preserve_precision():
+    """
+    >>> test_float_distances_preserve_precision()
+    True
+    """
+    float_dist = {
+        "S": {"S": 0.0, "A": 1.25, "B": 2.75, "C": 3.10},
+        "A": {"S": 1.25, "A": 0.0, "B": 1.40, "C": 2.35},
+        "B": {"S": 2.75, "A": 1.40, "B": 0.0, "C": 1.65},
+        "C": {"S": 3.10, "A": 2.35, "B": 1.65, "C": 0.0},
+    }
+    stops = ["A", "B", "C"]
+    for solver in FAST_SOLVERS:
+        route, length = solver(float_dist, "S", stops)
+        expected = route_length(float_dist, route)
+        if abs(length - expected) >= 1e-9 or abs(length - int(length)) <= 1e-6:
+            return False
+    return True
+
+
+if __name__ == "__main__":
+    import doctest
+
+    result = doctest.testmod(verbose=True)
+    if result.failed > 0:
+        sys.exit(1)
