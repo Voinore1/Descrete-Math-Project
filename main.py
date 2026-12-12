@@ -4,7 +4,7 @@ import argparse
 
 from io_utils import read_input
 from distances import build_graph, create_distance_matrix
-from visualize import visualize_graph
+from map_visualize import run_and_visualize
 
 
 def print_distance_matrix(matrix):
@@ -28,8 +28,8 @@ def main():
     parser.add_argument("file", help="Шлях до JSON-файлу з даними.")
     parser.add_argument(
         "--algorithm",
-        choices=["brute", "heldkarp", "nn", "ant"],
-        default="nn",
+        choices=["exact", "brute", "heldkarp", "mst_approx", "nn", "ant"],
+        default="exact",
         help="Алгоритм маршруту (буде підключений після реалізації частин команди)."
     )
     parser.add_argument(
@@ -59,7 +59,7 @@ def main():
     print_distance_matrix(matrix)
 
     if args.draw:
-        visualize_graph(graph)
+        run_and_visualize(args.file, algorithm=args.algorithm)
 
     print("\nПідготовка даних завершена.")
     print("Побудову маршрутів буде підключено після об'єднання модулів команди.")
