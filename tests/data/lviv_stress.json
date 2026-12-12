@@ -1,0 +1,5229 @@
+{
+  "city": "Львів",
+  "description": "Великий граф 200 вершин і 600 доріг по Львівській агломерації (4 вантажівки, 240 замовлень)",
+  "warehouse": "НП №1 (Склад)",
+  "trucks": [
+    {
+      "id": 1,
+      "capacity": 4500
+    },
+    {
+      "id": 2,
+      "capacity": 4200
+    },
+    {
+      "id": 3,
+      "capacity": 3800
+    },
+    {
+      "id": 4,
+      "capacity": 3500
+    }
+  ],
+  "orders": [
+    {
+      "id": 1,
+      "destination": "Пункт 001",
+      "weight": 74
+    },
+    {
+      "id": 2,
+      "destination": "Пункт 002",
+      "weight": 50
+    },
+    {
+      "id": 3,
+      "destination": "Пункт 003",
+      "weight": 73
+    },
+    {
+      "id": 4,
+      "destination": "Пункт 004",
+      "weight": 41
+    },
+    {
+      "id": 5,
+      "destination": "Пункт 005",
+      "weight": 51
+    },
+    {
+      "id": 6,
+      "destination": "Пункт 006",
+      "weight": 60
+    },
+    {
+      "id": 7,
+      "destination": "Пункт 007",
+      "weight": 74
+    },
+    {
+      "id": 8,
+      "destination": "Пункт 008",
+      "weight": 49
+    },
+    {
+      "id": 9,
+      "destination": "Пункт 009",
+      "weight": 50
+    },
+    {
+      "id": 10,
+      "destination": "Пункт 010",
+      "weight": 41
+    },
+    {
+      "id": 11,
+      "destination": "Пункт 011",
+      "weight": 47
+    },
+    {
+      "id": 12,
+      "destination": "Пункт 012",
+      "weight": 72
+    },
+    {
+      "id": 13,
+      "destination": "Пункт 013",
+      "weight": 82
+    },
+    {
+      "id": 14,
+      "destination": "Пункт 014",
+      "weight": 81
+    },
+    {
+      "id": 15,
+      "destination": "Пункт 015",
+      "weight": 40
+    },
+    {
+      "id": 16,
+      "destination": "Пункт 016",
+      "weight": 63
+    },
+    {
+      "id": 17,
+      "destination": "Пункт 017",
+      "weight": 44
+    },
+    {
+      "id": 18,
+      "destination": "Пункт 018",
+      "weight": 63
+    },
+    {
+      "id": 19,
+      "destination": "Пункт 019",
+      "weight": 59
+    },
+    {
+      "id": 20,
+      "destination": "Пункт 020",
+      "weight": 53
+    },
+    {
+      "id": 21,
+      "destination": "Пункт 021",
+      "weight": 74
+    },
+    {
+      "id": 22,
+      "destination": "Пункт 022",
+      "weight": 49
+    },
+    {
+      "id": 23,
+      "destination": "Пункт 023",
+      "weight": 78
+    },
+    {
+      "id": 24,
+      "destination": "Пункт 024",
+      "weight": 79
+    },
+    {
+      "id": 25,
+      "destination": "Пункт 025",
+      "weight": 55
+    },
+    {
+      "id": 26,
+      "destination": "Пункт 026",
+      "weight": 48
+    },
+    {
+      "id": 27,
+      "destination": "Пункт 027",
+      "weight": 46
+    },
+    {
+      "id": 28,
+      "destination": "Пункт 028",
+      "weight": 60
+    },
+    {
+      "id": 29,
+      "destination": "Пункт 029",
+      "weight": 71
+    },
+    {
+      "id": 30,
+      "destination": "Пункт 030",
+      "weight": 46
+    },
+    {
+      "id": 31,
+      "destination": "Пункт 031",
+      "weight": 44
+    },
+    {
+      "id": 32,
+      "destination": "Пункт 032",
+      "weight": 64
+    },
+    {
+      "id": 33,
+      "destination": "Пункт 033",
+      "weight": 56
+    },
+    {
+      "id": 34,
+      "destination": "Пункт 034",
+      "weight": 79
+    },
+    {
+      "id": 35,
+      "destination": "Пункт 035",
+      "weight": 59
+    },
+    {
+      "id": 36,
+      "destination": "Пункт 036",
+      "weight": 81
+    },
+    {
+      "id": 37,
+      "destination": "Пункт 037",
+      "weight": 47
+    },
+    {
+      "id": 38,
+      "destination": "Пункт 038",
+      "weight": 62
+    },
+    {
+      "id": 39,
+      "destination": "Пункт 039",
+      "weight": 70
+    },
+    {
+      "id": 40,
+      "destination": "Пункт 040",
+      "weight": 71
+    },
+    {
+      "id": 41,
+      "destination": "Пункт 041",
+      "weight": 47
+    },
+    {
+      "id": 42,
+      "destination": "Пункт 042",
+      "weight": 75
+    },
+    {
+      "id": 43,
+      "destination": "Пункт 043",
+      "weight": 73
+    },
+    {
+      "id": 44,
+      "destination": "Пункт 044",
+      "weight": 55
+    },
+    {
+      "id": 45,
+      "destination": "Пункт 045",
+      "weight": 62
+    },
+    {
+      "id": 46,
+      "destination": "Пункт 046",
+      "weight": 69
+    },
+    {
+      "id": 47,
+      "destination": "Пункт 047",
+      "weight": 77
+    },
+    {
+      "id": 48,
+      "destination": "Пункт 048",
+      "weight": 62
+    },
+    {
+      "id": 49,
+      "destination": "Пункт 049",
+      "weight": 45
+    },
+    {
+      "id": 50,
+      "destination": "Пункт 050",
+      "weight": 44
+    },
+    {
+      "id": 51,
+      "destination": "Пункт 051",
+      "weight": 45
+    },
+    {
+      "id": 52,
+      "destination": "Пункт 052",
+      "weight": 71
+    },
+    {
+      "id": 53,
+      "destination": "Пункт 053",
+      "weight": 59
+    },
+    {
+      "id": 54,
+      "destination": "Пункт 054",
+      "weight": 56
+    },
+    {
+      "id": 55,
+      "destination": "Пункт 055",
+      "weight": 82
+    },
+    {
+      "id": 56,
+      "destination": "Пункт 056",
+      "weight": 54
+    },
+    {
+      "id": 57,
+      "destination": "Пункт 057",
+      "weight": 50
+    },
+    {
+      "id": 58,
+      "destination": "Пункт 058",
+      "weight": 60
+    },
+    {
+      "id": 59,
+      "destination": "Пункт 059",
+      "weight": 67
+    },
+    {
+      "id": 60,
+      "destination": "Пункт 060",
+      "weight": 72
+    },
+    {
+      "id": 61,
+      "destination": "Пункт 061",
+      "weight": 75
+    },
+    {
+      "id": 62,
+      "destination": "Пункт 062",
+      "weight": 61
+    },
+    {
+      "id": 63,
+      "destination": "Пункт 063",
+      "weight": 60
+    },
+    {
+      "id": 64,
+      "destination": "Пункт 064",
+      "weight": 82
+    },
+    {
+      "id": 65,
+      "destination": "Пункт 065",
+      "weight": 71
+    },
+    {
+      "id": 66,
+      "destination": "Пункт 066",
+      "weight": 65
+    },
+    {
+      "id": 67,
+      "destination": "Пункт 067",
+      "weight": 60
+    },
+    {
+      "id": 68,
+      "destination": "Пункт 068",
+      "weight": 51
+    },
+    {
+      "id": 69,
+      "destination": "Пункт 069",
+      "weight": 52
+    },
+    {
+      "id": 70,
+      "destination": "Пункт 070",
+      "weight": 69
+    },
+    {
+      "id": 71,
+      "destination": "Пункт 071",
+      "weight": 54
+    },
+    {
+      "id": 72,
+      "destination": "Пункт 072",
+      "weight": 62
+    },
+    {
+      "id": 73,
+      "destination": "Пункт 073",
+      "weight": 62
+    },
+    {
+      "id": 74,
+      "destination": "Пункт 074",
+      "weight": 66
+    },
+    {
+      "id": 75,
+      "destination": "Пункт 075",
+      "weight": 77
+    },
+    {
+      "id": 76,
+      "destination": "Пункт 076",
+      "weight": 64
+    },
+    {
+      "id": 77,
+      "destination": "Пункт 077",
+      "weight": 53
+    },
+    {
+      "id": 78,
+      "destination": "Пункт 078",
+      "weight": 49
+    },
+    {
+      "id": 79,
+      "destination": "Пункт 079",
+      "weight": 68
+    },
+    {
+      "id": 80,
+      "destination": "Пункт 080",
+      "weight": 76
+    },
+    {
+      "id": 81,
+      "destination": "Пункт 081",
+      "weight": 82
+    },
+    {
+      "id": 82,
+      "destination": "Пункт 082",
+      "weight": 48
+    },
+    {
+      "id": 83,
+      "destination": "Пункт 083",
+      "weight": 67
+    },
+    {
+      "id": 84,
+      "destination": "Пункт 084",
+      "weight": 57
+    },
+    {
+      "id": 85,
+      "destination": "Пункт 085",
+      "weight": 61
+    },
+    {
+      "id": 86,
+      "destination": "Пункт 086",
+      "weight": 47
+    },
+    {
+      "id": 87,
+      "destination": "Пункт 087",
+      "weight": 60
+    },
+    {
+      "id": 88,
+      "destination": "Пункт 088",
+      "weight": 57
+    },
+    {
+      "id": 89,
+      "destination": "Пункт 089",
+      "weight": 68
+    },
+    {
+      "id": 90,
+      "destination": "Пункт 090",
+      "weight": 56
+    },
+    {
+      "id": 91,
+      "destination": "Пункт 091",
+      "weight": 49
+    },
+    {
+      "id": 92,
+      "destination": "Пункт 092",
+      "weight": 74
+    },
+    {
+      "id": 93,
+      "destination": "Пункт 093",
+      "weight": 80
+    },
+    {
+      "id": 94,
+      "destination": "Пункт 094",
+      "weight": 57
+    },
+    {
+      "id": 95,
+      "destination": "Пункт 095",
+      "weight": 54
+    },
+    {
+      "id": 96,
+      "destination": "Пункт 096",
+      "weight": 61
+    },
+    {
+      "id": 97,
+      "destination": "Пункт 097",
+      "weight": 49
+    },
+    {
+      "id": 98,
+      "destination": "Пункт 098",
+      "weight": 75
+    },
+    {
+      "id": 99,
+      "destination": "Пункт 099",
+      "weight": 47
+    },
+    {
+      "id": 100,
+      "destination": "Пункт 100",
+      "weight": 57
+    },
+    {
+      "id": 101,
+      "destination": "Пункт 101",
+      "weight": 58
+    },
+    {
+      "id": 102,
+      "destination": "Пункт 102",
+      "weight": 76
+    },
+    {
+      "id": 103,
+      "destination": "Пункт 103",
+      "weight": 69
+    },
+    {
+      "id": 104,
+      "destination": "Пункт 104",
+      "weight": 80
+    },
+    {
+      "id": 105,
+      "destination": "Пункт 105",
+      "weight": 65
+    },
+    {
+      "id": 106,
+      "destination": "Пункт 106",
+      "weight": 65
+    },
+    {
+      "id": 107,
+      "destination": "Пункт 107",
+      "weight": 41
+    },
+    {
+      "id": 108,
+      "destination": "Пункт 108",
+      "weight": 75
+    },
+    {
+      "id": 109,
+      "destination": "Пункт 109",
+      "weight": 61
+    },
+    {
+      "id": 110,
+      "destination": "Пункт 110",
+      "weight": 66
+    },
+    {
+      "id": 111,
+      "destination": "Пункт 111",
+      "weight": 61
+    },
+    {
+      "id": 112,
+      "destination": "Пункт 112",
+      "weight": 46
+    },
+    {
+      "id": 113,
+      "destination": "Пункт 113",
+      "weight": 71
+    },
+    {
+      "id": 114,
+      "destination": "Пункт 114",
+      "weight": 80
+    },
+    {
+      "id": 115,
+      "destination": "Пункт 115",
+      "weight": 82
+    },
+    {
+      "id": 116,
+      "destination": "Пункт 116",
+      "weight": 74
+    },
+    {
+      "id": 117,
+      "destination": "Пункт 117",
+      "weight": 73
+    },
+    {
+      "id": 118,
+      "destination": "Пункт 118",
+      "weight": 53
+    },
+    {
+      "id": 119,
+      "destination": "Пункт 119",
+      "weight": 67
+    },
+    {
+      "id": 120,
+      "destination": "Пункт 120",
+      "weight": 62
+    },
+    {
+      "id": 121,
+      "destination": "Пункт 121",
+      "weight": 81
+    },
+    {
+      "id": 122,
+      "destination": "Пункт 122",
+      "weight": 61
+    },
+    {
+      "id": 123,
+      "destination": "Пункт 123",
+      "weight": 43
+    },
+    {
+      "id": 124,
+      "destination": "Пункт 124",
+      "weight": 65
+    },
+    {
+      "id": 125,
+      "destination": "Пункт 125",
+      "weight": 51
+    },
+    {
+      "id": 126,
+      "destination": "Пункт 126",
+      "weight": 40
+    },
+    {
+      "id": 127,
+      "destination": "Пункт 127",
+      "weight": 57
+    },
+    {
+      "id": 128,
+      "destination": "Пункт 128",
+      "weight": 75
+    },
+    {
+      "id": 129,
+      "destination": "Пункт 129",
+      "weight": 56
+    },
+    {
+      "id": 130,
+      "destination": "Пункт 130",
+      "weight": 48
+    },
+    {
+      "id": 131,
+      "destination": "Пункт 131",
+      "weight": 61
+    },
+    {
+      "id": 132,
+      "destination": "Пункт 132",
+      "weight": 77
+    },
+    {
+      "id": 133,
+      "destination": "Пункт 133",
+      "weight": 81
+    },
+    {
+      "id": 134,
+      "destination": "Пункт 134",
+      "weight": 79
+    },
+    {
+      "id": 135,
+      "destination": "Пункт 135",
+      "weight": 66
+    },
+    {
+      "id": 136,
+      "destination": "Пункт 136",
+      "weight": 70
+    },
+    {
+      "id": 137,
+      "destination": "Пункт 137",
+      "weight": 70
+    },
+    {
+      "id": 138,
+      "destination": "Пункт 138",
+      "weight": 61
+    },
+    {
+      "id": 139,
+      "destination": "Пункт 139",
+      "weight": 40
+    },
+    {
+      "id": 140,
+      "destination": "Пункт 140",
+      "weight": 42
+    },
+    {
+      "id": 141,
+      "destination": "Пункт 141",
+      "weight": 54
+    },
+    {
+      "id": 142,
+      "destination": "Пункт 142",
+      "weight": 80
+    },
+    {
+      "id": 143,
+      "destination": "Пункт 143",
+      "weight": 47
+    },
+    {
+      "id": 144,
+      "destination": "Пункт 144",
+      "weight": 82
+    },
+    {
+      "id": 145,
+      "destination": "Пункт 145",
+      "weight": 57
+    },
+    {
+      "id": 146,
+      "destination": "Пункт 146",
+      "weight": 60
+    },
+    {
+      "id": 147,
+      "destination": "Пункт 147",
+      "weight": 41
+    },
+    {
+      "id": 148,
+      "destination": "Пункт 148",
+      "weight": 53
+    },
+    {
+      "id": 149,
+      "destination": "Пункт 149",
+      "weight": 69
+    },
+    {
+      "id": 150,
+      "destination": "Пункт 150",
+      "weight": 72
+    },
+    {
+      "id": 151,
+      "destination": "Пункт 151",
+      "weight": 57
+    },
+    {
+      "id": 152,
+      "destination": "Пункт 152",
+      "weight": 79
+    },
+    {
+      "id": 153,
+      "destination": "Пункт 153",
+      "weight": 80
+    },
+    {
+      "id": 154,
+      "destination": "Пункт 154",
+      "weight": 63
+    },
+    {
+      "id": 155,
+      "destination": "Пункт 155",
+      "weight": 45
+    },
+    {
+      "id": 156,
+      "destination": "Пункт 156",
+      "weight": 75
+    },
+    {
+      "id": 157,
+      "destination": "Пункт 157",
+      "weight": 52
+    },
+    {
+      "id": 158,
+      "destination": "Пункт 158",
+      "weight": 74
+    },
+    {
+      "id": 159,
+      "destination": "Пункт 159",
+      "weight": 40
+    },
+    {
+      "id": 160,
+      "destination": "Пункт 160",
+      "weight": 46
+    },
+    {
+      "id": 161,
+      "destination": "Пункт 161",
+      "weight": 49
+    },
+    {
+      "id": 162,
+      "destination": "Пункт 162",
+      "weight": 61
+    },
+    {
+      "id": 163,
+      "destination": "Пункт 163",
+      "weight": 54
+    },
+    {
+      "id": 164,
+      "destination": "Пункт 164",
+      "weight": 69
+    },
+    {
+      "id": 165,
+      "destination": "Пункт 165",
+      "weight": 53
+    },
+    {
+      "id": 166,
+      "destination": "Пункт 166",
+      "weight": 78
+    },
+    {
+      "id": 167,
+      "destination": "Пункт 167",
+      "weight": 50
+    },
+    {
+      "id": 168,
+      "destination": "Пункт 168",
+      "weight": 59
+    },
+    {
+      "id": 169,
+      "destination": "Пункт 169",
+      "weight": 45
+    },
+    {
+      "id": 170,
+      "destination": "Пункт 170",
+      "weight": 76
+    },
+    {
+      "id": 171,
+      "destination": "Пункт 171",
+      "weight": 66
+    },
+    {
+      "id": 172,
+      "destination": "Пункт 172",
+      "weight": 73
+    },
+    {
+      "id": 173,
+      "destination": "Пункт 173",
+      "weight": 77
+    },
+    {
+      "id": 174,
+      "destination": "Пункт 174",
+      "weight": 75
+    },
+    {
+      "id": 175,
+      "destination": "Пункт 175",
+      "weight": 48
+    },
+    {
+      "id": 176,
+      "destination": "Пункт 176",
+      "weight": 46
+    },
+    {
+      "id": 177,
+      "destination": "Пункт 177",
+      "weight": 41
+    },
+    {
+      "id": 178,
+      "destination": "Пункт 178",
+      "weight": 57
+    },
+    {
+      "id": 179,
+      "destination": "Пункт 179",
+      "weight": 66
+    },
+    {
+      "id": 180,
+      "destination": "Пункт 180",
+      "weight": 42
+    },
+    {
+      "id": 181,
+      "destination": "Пункт 181",
+      "weight": 51
+    },
+    {
+      "id": 182,
+      "destination": "Пункт 182",
+      "weight": 75
+    },
+    {
+      "id": 183,
+      "destination": "Пункт 183",
+      "weight": 72
+    },
+    {
+      "id": 184,
+      "destination": "Пункт 184",
+      "weight": 54
+    },
+    {
+      "id": 185,
+      "destination": "Пункт 185",
+      "weight": 70
+    },
+    {
+      "id": 186,
+      "destination": "Пункт 186",
+      "weight": 82
+    },
+    {
+      "id": 187,
+      "destination": "Пункт 187",
+      "weight": 82
+    },
+    {
+      "id": 188,
+      "destination": "Пункт 188",
+      "weight": 61
+    },
+    {
+      "id": 189,
+      "destination": "Пункт 189",
+      "weight": 61
+    },
+    {
+      "id": 190,
+      "destination": "Пункт 190",
+      "weight": 62
+    },
+    {
+      "id": 191,
+      "destination": "Пункт 191",
+      "weight": 60
+    },
+    {
+      "id": 192,
+      "destination": "Пункт 192",
+      "weight": 78
+    },
+    {
+      "id": 193,
+      "destination": "Пункт 193",
+      "weight": 70
+    },
+    {
+      "id": 194,
+      "destination": "Пункт 194",
+      "weight": 56
+    },
+    {
+      "id": 195,
+      "destination": "Пункт 195",
+      "weight": 71
+    },
+    {
+      "id": 196,
+      "destination": "Пункт 196",
+      "weight": 60
+    },
+    {
+      "id": 197,
+      "destination": "Пункт 197",
+      "weight": 56
+    },
+    {
+      "id": 198,
+      "destination": "Пункт 198",
+      "weight": 42
+    },
+    {
+      "id": 199,
+      "destination": "Пункт 199",
+      "weight": 81
+    },
+    {
+      "id": 200,
+      "destination": "Пункт 001",
+      "weight": 71
+    },
+    {
+      "id": 201,
+      "destination": "Пункт 002",
+      "weight": 48
+    },
+    {
+      "id": 202,
+      "destination": "Пункт 003",
+      "weight": 41
+    },
+    {
+      "id": 203,
+      "destination": "Пункт 004",
+      "weight": 70
+    },
+    {
+      "id": 204,
+      "destination": "Пункт 005",
+      "weight": 63
+    },
+    {
+      "id": 205,
+      "destination": "Пункт 006",
+      "weight": 56
+    },
+    {
+      "id": 206,
+      "destination": "Пункт 007",
+      "weight": 69
+    },
+    {
+      "id": 207,
+      "destination": "Пункт 008",
+      "weight": 52
+    },
+    {
+      "id": 208,
+      "destination": "Пункт 009",
+      "weight": 63
+    },
+    {
+      "id": 209,
+      "destination": "Пункт 010",
+      "weight": 57
+    },
+    {
+      "id": 210,
+      "destination": "Пункт 011",
+      "weight": 72
+    },
+    {
+      "id": 211,
+      "destination": "Пункт 012",
+      "weight": 65
+    },
+    {
+      "id": 212,
+      "destination": "Пункт 013",
+      "weight": 59
+    },
+    {
+      "id": 213,
+      "destination": "Пункт 014",
+      "weight": 53
+    },
+    {
+      "id": 214,
+      "destination": "Пункт 015",
+      "weight": 77
+    },
+    {
+      "id": 215,
+      "destination": "Пункт 016",
+      "weight": 43
+    },
+    {
+      "id": 216,
+      "destination": "Пункт 017",
+      "weight": 66
+    },
+    {
+      "id": 217,
+      "destination": "Пункт 018",
+      "weight": 44
+    },
+    {
+      "id": 218,
+      "destination": "Пункт 019",
+      "weight": 81
+    },
+    {
+      "id": 219,
+      "destination": "Пункт 020",
+      "weight": 82
+    },
+    {
+      "id": 220,
+      "destination": "Пункт 021",
+      "weight": 72
+    },
+    {
+      "id": 221,
+      "destination": "Пункт 022",
+      "weight": 74
+    },
+    {
+      "id": 222,
+      "destination": "Пункт 023",
+      "weight": 59
+    },
+    {
+      "id": 223,
+      "destination": "Пункт 024",
+      "weight": 70
+    },
+    {
+      "id": 224,
+      "destination": "Пункт 025",
+      "weight": 79
+    },
+    {
+      "id": 225,
+      "destination": "Пункт 026",
+      "weight": 45
+    },
+    {
+      "id": 226,
+      "destination": "Пункт 027",
+      "weight": 72
+    },
+    {
+      "id": 227,
+      "destination": "Пункт 028",
+      "weight": 73
+    },
+    {
+      "id": 228,
+      "destination": "Пункт 029",
+      "weight": 78
+    },
+    {
+      "id": 229,
+      "destination": "Пункт 030",
+      "weight": 60
+    },
+    {
+      "id": 230,
+      "destination": "Пункт 031",
+      "weight": 71
+    },
+    {
+      "id": 231,
+      "destination": "Пункт 032",
+      "weight": 60
+    },
+    {
+      "id": 232,
+      "destination": "Пункт 033",
+      "weight": 82
+    },
+    {
+      "id": 233,
+      "destination": "Пункт 034",
+      "weight": 61
+    },
+    {
+      "id": 234,
+      "destination": "Пункт 035",
+      "weight": 63
+    },
+    {
+      "id": 235,
+      "destination": "Пункт 036",
+      "weight": 51
+    },
+    {
+      "id": 236,
+      "destination": "Пункт 037",
+      "weight": 44
+    },
+    {
+      "id": 237,
+      "destination": "Пункт 038",
+      "weight": 75
+    },
+    {
+      "id": 238,
+      "destination": "Пункт 039",
+      "weight": 51
+    },
+    {
+      "id": 239,
+      "destination": "Пункт 040",
+      "weight": 56
+    },
+    {
+      "id": 240,
+      "destination": "Пункт 041",
+      "weight": 73
+    }
+  ],
+  "roads": [
+    {
+      "from": "Пункт 005",
+      "to": "Пункт 075",
+      "distance": 0.15
+    },
+    {
+      "from": "Пункт 015",
+      "to": "Пункт 071",
+      "distance": 0.15
+    },
+    {
+      "from": "Пункт 033",
+      "to": "Пункт 159",
+      "distance": 0.15
+    },
+    {
+      "from": "Пункт 057",
+      "to": "Пункт 113",
+      "distance": 0.15
+    },
+    {
+      "from": "Пункт 016",
+      "to": "Пункт 086",
+      "distance": 0.16
+    },
+    {
+      "from": "Пункт 081",
+      "to": "Пункт 123",
+      "distance": 0.17
+    },
+    {
+      "from": "Пункт 051",
+      "to": "Пункт 191",
+      "distance": 0.18
+    },
+    {
+      "from": "Пункт 025",
+      "to": "Пункт 095",
+      "distance": 0.19
+    },
+    {
+      "from": "Пункт 010",
+      "to": "Пункт 108",
+      "distance": 0.22
+    },
+    {
+      "from": "Пункт 026",
+      "to": "Пункт 055",
+      "distance": 0.22
+    },
+    {
+      "from": "Пункт 005",
+      "to": "Пункт 131",
+      "distance": 0.23
+    },
+    {
+      "from": "Пункт 027",
+      "to": "Пункт 167",
+      "distance": 0.23
+    },
+    {
+      "from": "Пункт 090",
+      "to": "Пункт 168",
+      "distance": 0.23
+    },
+    {
+      "from": "Пункт 066",
+      "to": "Пункт 094",
+      "distance": 0.24
+    },
+    {
+      "from": "Пункт 098",
+      "to": "Пункт 140",
+      "distance": 0.24
+    },
+    {
+      "from": "Пункт 025",
+      "to": "Пункт 053",
+      "distance": 0.26
+    },
+    {
+      "from": "Пункт 046",
+      "to": "Пункт 116",
+      "distance": 0.28
+    },
+    {
+      "from": "Пункт 126",
+      "to": "Пункт 174",
+      "distance": 0.28
+    },
+    {
+      "from": "Пункт 130",
+      "to": "Пункт 143",
+      "distance": 0.29
+    },
+    {
+      "from": "Пункт 041",
+      "to": "Пункт 153",
+      "distance": 0.3
+    },
+    {
+      "from": "Пункт 160",
+      "to": "Пункт 188",
+      "distance": 0.3
+    },
+    {
+      "from": "Пункт 006",
+      "to": "Пункт 104",
+      "distance": 0.31
+    },
+    {
+      "from": "Пункт 069",
+      "to": "Пункт 111",
+      "distance": 0.31
+    },
+    {
+      "from": "Пункт 134",
+      "to": "Пункт 190",
+      "distance": 0.31
+    },
+    {
+      "from": "Пункт 021",
+      "to": "Пункт 035",
+      "distance": 0.32
+    },
+    {
+      "from": "Пункт 068",
+      "to": "Пункт 194",
+      "distance": 0.32
+    },
+    {
+      "from": "Пункт 096",
+      "to": "Пункт 097",
+      "distance": 0.32
+    },
+    {
+      "from": "Пункт 004",
+      "to": "Пункт 032",
+      "distance": 0.35
+    },
+    {
+      "from": "Пункт 009",
+      "to": "Пункт 191",
+      "distance": 0.35
+    },
+    {
+      "from": "Пункт 046",
+      "to": "Пункт 074",
+      "distance": 0.35
+    },
+    {
+      "from": "Пункт 028",
+      "to": "Пункт 140",
+      "distance": 0.36
+    },
+    {
+      "from": "Пункт 044",
+      "to": "Пункт 058",
+      "distance": 0.36
+    },
+    {
+      "from": "Пункт 069",
+      "to": "Пункт 195",
+      "distance": 0.36
+    },
+    {
+      "from": "Пункт 118",
+      "to": "Пункт 169",
+      "distance": 0.36
+    },
+    {
+      "from": "Пункт 024",
+      "to": "Пункт 052",
+      "distance": 0.37
+    },
+    {
+      "from": "Пункт 082",
+      "to": "Пункт 124",
+      "distance": 0.37
+    },
+    {
+      "from": "Пункт 113",
+      "to": "Пункт 197",
+      "distance": 0.37
+    },
+    {
+      "from": "Пункт 003",
+      "to": "Пункт 185",
+      "distance": 0.38
+    },
+    {
+      "from": "Пункт 010",
+      "to": "Пункт 094",
+      "distance": 0.38
+    },
+    {
+      "from": "Пункт 027",
+      "to": "Пункт 083",
+      "distance": 0.38
+    },
+    {
+      "from": "Пункт 072",
+      "to": "Пункт 184",
+      "distance": 0.4
+    },
+    {
+      "from": "Пункт 035",
+      "to": "Пункт 175",
+      "distance": 0.41
+    },
+    {
+      "from": "Пункт 049",
+      "to": "Пункт 105",
+      "distance": 0.41
+    },
+    {
+      "from": "Пункт 050",
+      "to": "Пункт 106",
+      "distance": 0.41
+    },
+    {
+      "from": "Пункт 057",
+      "to": "Пункт 076",
+      "distance": 0.41
+    },
+    {
+      "from": "Пункт 062",
+      "to": "Пункт 112",
+      "distance": 0.41
+    },
+    {
+      "from": "Пункт 016",
+      "to": "Пункт 100",
+      "distance": 0.42
+    },
+    {
+      "from": "Пункт 145",
+      "to": "Пункт 159",
+      "distance": 0.42
+    },
+    {
+      "from": "Пункт 030",
+      "to": "Пункт 198",
+      "distance": 0.43
+    },
+    {
+      "from": "Пункт 033",
+      "to": "Пункт 103",
+      "distance": 0.43
+    },
+    {
+      "from": "Пункт 037",
+      "to": "Пункт 121",
+      "distance": 0.43
+    },
+    {
+      "from": "Пункт 008",
+      "to": "Пункт 092",
+      "distance": 0.44
+    },
+    {
+      "from": "Пункт 034",
+      "to": "Пункт 048",
+      "distance": 0.44
+    },
+    {
+      "from": "Пункт 092",
+      "to": "Пункт 171",
+      "distance": 0.45
+    },
+    {
+      "from": "Пункт 040",
+      "to": "Пункт 138",
+      "distance": 0.47
+    },
+    {
+      "from": "Пункт 040",
+      "to": "Пункт 181",
+      "distance": 0.47
+    },
+    {
+      "from": "Пункт 044",
+      "to": "Пункт 114",
+      "distance": 0.47
+    },
+    {
+      "from": "Пункт 051",
+      "to": "Пункт 177",
+      "distance": 0.47
+    },
+    {
+      "from": "Пункт 090",
+      "to": "Пункт 146",
+      "distance": 0.47
+    },
+    {
+      "from": "Пункт 079",
+      "to": "Пункт 149",
+      "distance": 0.48
+    },
+    {
+      "from": "Пункт 144",
+      "to": "Пункт 172",
+      "distance": 0.48
+    },
+    {
+      "from": "Пункт 018",
+      "to": "Пункт 186",
+      "distance": 0.5
+    },
+    {
+      "from": "Пункт 062",
+      "to": "Пункт 174",
+      "distance": 0.5
+    },
+    {
+      "from": "Пункт 063",
+      "to": "Пункт 105",
+      "distance": 0.51
+    },
+    {
+      "from": "Пункт 119",
+      "to": "Пункт 161",
+      "distance": 0.51
+    },
+    {
+      "from": "Пункт 064",
+      "to": "Пункт 162",
+      "distance": 0.52
+    },
+    {
+      "from": "Пункт 091",
+      "to": "Пункт 189",
+      "distance": 0.52
+    },
+    {
+      "from": "Пункт 016",
+      "to": "Пункт 058",
+      "distance": 0.53
+    },
+    {
+      "from": "Пункт 082",
+      "to": "Пункт 152",
+      "distance": 0.53
+    },
+    {
+      "from": "Пункт 008",
+      "to": "Пункт 190",
+      "distance": 0.55
+    },
+    {
+      "from": "Пункт 041",
+      "to": "Пункт 097",
+      "distance": 0.55
+    },
+    {
+      "from": "Пункт 068",
+      "to": "Пункт 166",
+      "distance": 0.56
+    },
+    {
+      "from": "Пункт 003",
+      "to": "Пункт 115",
+      "distance": 0.57
+    },
+    {
+      "from": "Пункт 019",
+      "to": "Пункт 103",
+      "distance": 0.57
+    },
+    {
+      "from": "Пункт 023",
+      "to": "Пункт 177",
+      "distance": 0.58
+    },
+    {
+      "from": "Пункт 047",
+      "to": "Пункт 187",
+      "distance": 0.58
+    },
+    {
+      "from": "Пункт 064",
+      "to": "Пункт 176",
+      "distance": 0.58
+    },
+    {
+      "from": "Пункт 066",
+      "to": "Пункт 136",
+      "distance": 0.59
+    },
+    {
+      "from": "Пункт 122",
+      "to": "Пункт 178",
+      "distance": 0.59
+    },
+    {
+      "from": "Пункт 132",
+      "to": "Пункт 146",
+      "distance": 0.59
+    },
+    {
+      "from": "Пункт 088",
+      "to": "Пункт 102",
+      "distance": 0.6
+    },
+    {
+      "from": "Пункт 115",
+      "to": "Пункт 157",
+      "distance": 0.61
+    },
+    {
+      "from": "Пункт 022",
+      "to": "Пункт 162",
+      "distance": 0.62
+    },
+    {
+      "from": "Пункт 108",
+      "to": "Пункт 122",
+      "distance": 0.62
+    },
+    {
+      "from": "Пункт 141",
+      "to": "Пункт 183",
+      "distance": 0.62
+    },
+    {
+      "from": "Пункт 033",
+      "to": "Пункт 173",
+      "distance": 0.63
+    },
+    {
+      "from": "Пункт 097",
+      "to": "Пункт 195",
+      "distance": 0.63
+    },
+    {
+      "from": "Пункт 107",
+      "to": "Пункт 163",
+      "distance": 0.64
+    },
+    {
+      "from": "Пункт 012",
+      "to": "Пункт 055",
+      "distance": 0.65
+    },
+    {
+      "from": "Пункт 056",
+      "to": "Пункт 154",
+      "distance": 0.65
+    },
+    {
+      "from": "Пункт 118",
+      "to": "Пункт 155",
+      "distance": 0.66
+    },
+    {
+      "from": "Пункт 039",
+      "to": "Пункт 067",
+      "distance": 0.67
+    },
+    {
+      "from": "Пункт 042",
+      "to": "Пункт 098",
+      "distance": 0.67
+    },
+    {
+      "from": "Пункт 055",
+      "to": "Пункт 153",
+      "distance": 0.67
+    },
+    {
+      "from": "Пункт 006",
+      "to": "Пункт 168",
+      "distance": 0.68
+    },
+    {
+      "from": "Пункт 105",
+      "to": "Пункт 119",
+      "distance": 0.68
+    },
+    {
+      "from": "Пункт 125",
+      "to": "Пункт 139",
+      "distance": 0.69
+    },
+    {
+      "from": "Пункт 175",
+      "to": "Пункт 189",
+      "distance": 0.69
+    },
+    {
+      "from": "Пункт 039",
+      "to": "Пункт 109",
+      "distance": 0.7
+    },
+    {
+      "from": "Пункт 154",
+      "to": "Пункт 182",
+      "distance": 0.7
+    },
+    {
+      "from": "Пункт 091",
+      "to": "Пункт 161",
+      "distance": 0.71
+    },
+    {
+      "from": "Пункт 048",
+      "to": "Пункт 132",
+      "distance": 0.72
+    },
+    {
+      "from": "Пункт 109",
+      "to": "Пункт 179",
+      "distance": 0.72
+    },
+    {
+      "from": "Пункт 011",
+      "to": "Пункт 109",
+      "distance": 0.73
+    },
+    {
+      "from": "Пункт 012",
+      "to": "Пункт 082",
+      "distance": 0.73
+    },
+    {
+      "from": "Пункт 017",
+      "to": "Пункт 115",
+      "distance": 0.73
+    },
+    {
+      "from": "Пункт 083",
+      "to": "Пункт 181",
+      "distance": 0.73
+    },
+    {
+      "from": "Пункт 167",
+      "to": "Пункт 180",
+      "distance": 0.73
+    },
+    {
+      "from": "Пункт 007",
+      "to": "Пункт 119",
+      "distance": 0.74
+    },
+    {
+      "from": "Пункт 095",
+      "to": "Пункт 137",
+      "distance": 0.74
+    },
+    {
+      "from": "Пункт 149",
+      "to": "Пункт 177",
+      "distance": 0.74
+    },
+    {
+      "from": "Пункт 054",
+      "to": "Пункт 127",
+      "distance": 0.75
+    },
+    {
+      "from": "Пункт 002",
+      "to": "Пункт 072",
+      "distance": 0.76
+    },
+    {
+      "from": "Пункт 028",
+      "to": "Пункт 076",
+      "distance": 0.76
+    },
+    {
+      "from": "Пункт 039",
+      "to": "Пункт 165",
+      "distance": 0.76
+    },
+    {
+      "from": "Пункт 101",
+      "to": "Пункт 129",
+      "distance": 0.76
+    },
+    {
+      "from": "Пункт 023",
+      "to": "Пункт 065",
+      "distance": 0.78
+    },
+    {
+      "from": "Пункт 070",
+      "to": "Пункт 168",
+      "distance": 0.78
+    },
+    {
+      "from": "Пункт 078",
+      "to": "Пункт 190",
+      "distance": 0.79
+    },
+    {
+      "from": "Пункт 074",
+      "to": "Пункт 102",
+      "distance": 0.8
+    },
+    {
+      "from": "Пункт 151",
+      "to": "Пункт 165",
+      "distance": 0.8
+    },
+    {
+      "from": "Пункт 054",
+      "to": "Пункт 180",
+      "distance": 0.81
+    },
+    {
+      "from": "Пункт 122",
+      "to": "Пункт 164",
+      "distance": 0.81
+    },
+    {
+      "from": "Пункт 139",
+      "to": "Пункт 195",
+      "distance": 0.82
+    },
+    {
+      "from": "Пункт 001",
+      "to": "Пункт 113",
+      "distance": 0.84
+    },
+    {
+      "from": "Пункт 014",
+      "to": "Пункт 070",
+      "distance": 0.84
+    },
+    {
+      "from": "Пункт 014",
+      "to": "Пункт 188",
+      "distance": 0.85
+    },
+    {
+      "from": "Пункт 017",
+      "to": "Пункт 199",
+      "distance": 0.85
+    },
+    {
+      "from": "Пункт 059",
+      "to": "Пункт 185",
+      "distance": 0.86
+    },
+    {
+      "from": "Пункт 073",
+      "to": "Пункт 171",
+      "distance": 0.87
+    },
+    {
+      "from": "Пункт 020",
+      "to": "Пункт 048",
+      "distance": 0.88
+    },
+    {
+      "from": "Пункт 043",
+      "to": "Пункт 085",
+      "distance": 0.88
+    },
+    {
+      "from": "Пункт 114",
+      "to": "Пункт 156",
+      "distance": 0.88
+    },
+    {
+      "from": "Пункт 142",
+      "to": "Пункт 154",
+      "distance": 0.88
+    },
+    {
+      "from": "Пункт 032",
+      "to": "Пункт 102",
+      "distance": 0.89
+    },
+    {
+      "from": "Пункт 126",
+      "to": "Пункт 146",
+      "distance": 0.89
+    },
+    {
+      "from": "Пункт 029",
+      "to": "Пункт 099",
+      "distance": 0.92
+    },
+    {
+      "from": "Пункт 037",
+      "to": "Пункт 149",
+      "distance": 0.92
+    },
+    {
+      "from": "Пункт 078",
+      "to": "Пункт 148",
+      "distance": 0.92
+    },
+    {
+      "from": "Пункт 029",
+      "to": "Пункт 127",
+      "distance": 0.94
+    },
+    {
+      "from": "Пункт 031",
+      "to": "Пункт 087",
+      "distance": 0.94
+    },
+    {
+      "from": "Пункт 101",
+      "to": "Пункт 148",
+      "distance": 0.95
+    },
+    {
+      "from": "Пункт 011",
+      "to": "Пункт 137",
+      "distance": 0.97
+    },
+    {
+      "from": "Пункт 038",
+      "to": "Пункт 052",
+      "distance": 0.97
+    },
+    {
+      "from": "Пункт 085",
+      "to": "Пункт 141",
+      "distance": 0.97
+    },
+    {
+      "from": "Пункт 092",
+      "to": "Пункт 106",
+      "distance": 0.98
+    },
+    {
+      "from": "Пункт 130",
+      "to": "Пункт 186",
+      "distance": 0.99
+    },
+    {
+      "from": "Пункт 156",
+      "to": "Пункт 170",
+      "distance": 0.99
+    },
+    {
+      "from": "Пункт 015",
+      "to": "Пункт 183",
+      "distance": 1.0
+    },
+    {
+      "from": "Пункт 024",
+      "to": "Пункт 066",
+      "distance": 1.0
+    },
+    {
+      "from": "Пункт 085",
+      "to": "Пункт 099",
+      "distance": 1.02
+    },
+    {
+      "from": "Пункт 107",
+      "to": "Пункт 135",
+      "distance": 1.02
+    },
+    {
+      "from": "Пункт 001",
+      "to": "Пункт 099",
+      "distance": 1.04
+    },
+    {
+      "from": "Пункт 084",
+      "to": "Пункт 126",
+      "distance": 1.04
+    },
+    {
+      "from": "Пункт 077",
+      "to": "Пункт 147",
+      "distance": 1.06
+    },
+    {
+      "from": "Пункт 020",
+      "to": "Пункт 155",
+      "distance": 1.08
+    },
+    {
+      "from": "Пункт 110",
+      "to": "Пункт 194",
+      "distance": 1.08
+    },
+    {
+      "from": "Пункт 096",
+      "to": "Пункт 138",
+      "distance": 1.09
+    },
+    {
+      "from": "Пункт 116",
+      "to": "Пункт 172",
+      "distance": 1.09
+    },
+    {
+      "from": "Пункт 032",
+      "to": "Пункт 186",
+      "distance": 1.1
+    },
+    {
+      "from": "Пункт 038",
+      "to": "Пункт 150",
+      "distance": 1.1
+    },
+    {
+      "from": "Пункт 129",
+      "to": "Пункт 199",
+      "distance": 1.1
+    },
+    {
+      "from": "Пункт 117",
+      "to": "Пункт 173",
+      "distance": 1.11
+    },
+    {
+      "from": "Пункт 081",
+      "to": "Пункт 151",
+      "distance": 1.13
+    },
+    {
+      "from": "Пункт 002",
+      "to": "Пункт 114",
+      "distance": 1.17
+    },
+    {
+      "from": "Пункт 060",
+      "to": "Пункт 144",
+      "distance": 1.17
+    },
+    {
+      "from": "Пункт 080",
+      "to": "Пункт 164",
+      "distance": 1.17
+    },
+    {
+      "from": "Пункт 123",
+      "to": "Пункт 193",
+      "distance": 1.19
+    },
+    {
+      "from": "Пункт 100",
+      "to": "Пункт 198",
+      "distance": 1.21
+    },
+    {
+      "from": "Пункт 107",
+      "to": "Пункт 121",
+      "distance": 1.23
+    },
+    {
+      "from": "Пункт 142",
+      "to": "Пункт 184",
+      "distance": 1.25
+    },
+    {
+      "from": "Пункт 045",
+      "to": "Пункт 073",
+      "distance": 1.31
+    },
+    {
+      "from": "Пункт 007",
+      "to": "Пункт 133",
+      "distance": 1.32
+    },
+    {
+      "from": "Пункт 031",
+      "to": "Пункт 101",
+      "distance": 1.32
+    },
+    {
+      "from": "Пункт 043",
+      "to": "Пункт 155",
+      "distance": 1.33
+    },
+    {
+      "from": "Пункт 005",
+      "to": "Пункт 145",
+      "distance": 1.34
+    },
+    {
+      "from": "Пункт 046",
+      "to": "Пункт 158",
+      "distance": 1.34
+    },
+    {
+      "from": "Пункт 022",
+      "to": "Пункт 120",
+      "distance": 1.37
+    },
+    {
+      "from": "Пункт 056",
+      "to": "Пункт 112",
+      "distance": 1.37
+    },
+    {
+      "from": "Пункт 008",
+      "to": "Пункт 162",
+      "distance": 1.4
+    },
+    {
+      "from": "Пункт 013",
+      "to": "Пункт 127",
+      "distance": 1.41
+    },
+    {
+      "from": "Пункт 017",
+      "to": "Пункт 143",
+      "distance": 1.44
+    },
+    {
+      "from": "Пункт 047",
+      "to": "Пункт 131",
+      "distance": 1.47
+    },
+    {
+      "from": "Пункт 110",
+      "to": "Пункт 180",
+      "distance": 1.49
+    },
+    {
+      "from": "Пункт 164",
+      "to": "Пункт 192",
+      "distance": 1.5
+    },
+    {
+      "from": "Пункт 019",
+      "to": "Пункт 089",
+      "distance": 1.53
+    },
+    {
+      "from": "Пункт 093",
+      "to": "Пункт 163",
+      "distance": 1.56
+    },
+    {
+      "from": "Пункт 061",
+      "to": "Пункт 169",
+      "distance": 1.58
+    },
+    {
+      "from": "Пункт 091",
+      "to": "Пункт 147",
+      "distance": 1.6
+    },
+    {
+      "from": "Пункт 160",
+      "to": "Пункт 196",
+      "distance": 1.67
+    },
+    {
+      "from": "Пункт 036",
+      "to": "Пункт 176",
+      "distance": 1.72
+    },
+    {
+      "from": "Пункт 100",
+      "to": "Пункт 128",
+      "distance": 1.83
+    },
+    {
+      "from": "Пункт 110",
+      "to": "Пункт 172",
+      "distance": 1.86
+    },
+    {
+      "from": "Пункт 047",
+      "to": "Пункт 061",
+      "distance": 1.91
+    },
+    {
+      "from": "Пункт 128",
+      "to": "Пункт 179",
+      "distance": 1.94
+    },
+    {
+      "from": "Пункт 165",
+      "to": "Пункт 178",
+      "distance": 2.51
+    },
+    {
+      "from": "Пункт 065",
+      "to": "Пункт 187",
+      "distance": 2.73
+    },
+    {
+      "from": "Пункт 014",
+      "to": "Пункт 133",
+      "distance": 2.86
+    },
+    {
+      "from": "НП №1 (Склад)",
+      "to": "Пункт 158",
+      "distance": 2.94
+    },
+    {
+      "from": "Пункт 053",
+      "to": "Пункт 095",
+      "distance": 0.29
+    },
+    {
+      "from": "Пункт 075",
+      "to": "Пункт 131",
+      "distance": 0.37
+    },
+    {
+      "from": "Пункт 057",
+      "to": "Пункт 197",
+      "distance": 0.41
+    },
+    {
+      "from": "Пункт 083",
+      "to": "Пункт 167",
+      "distance": 0.42
+    },
+    {
+      "from": "Пункт 009",
+      "to": "Пункт 051",
+      "distance": 0.51
+    },
+    {
+      "from": "Пункт 028",
+      "to": "Пункт 098",
+      "distance": 0.51
+    },
+    {
+      "from": "Пункт 086",
+      "to": "Пункт 100",
+      "distance": 0.51
+    },
+    {
+      "from": "Пункт 033",
+      "to": "Пункт 145",
+      "distance": 0.52
+    },
+    {
+      "from": "Пункт 146",
+      "to": "Пункт 168",
+      "distance": 0.53
+    },
+    {
+      "from": "Пункт 016",
+      "to": "Пункт 044",
+      "distance": 0.54
+    },
+    {
+      "from": "Пункт 076",
+      "to": "Пункт 113",
+      "distance": 0.54
+    },
+    {
+      "from": "Пункт 094",
+      "to": "Пункт 108",
+      "distance": 0.54
+    },
+    {
+      "from": "Пункт 103",
+      "to": "Пункт 159",
+      "distance": 0.57
+    },
+    {
+      "from": "Пункт 074",
+      "to": "Пункт 116",
+      "distance": 0.59
+    },
+    {
+      "from": "Пункт 008",
+      "to": "Пункт 134",
+      "distance": 0.61
+    },
+    {
+      "from": "Пункт 111",
+      "to": "Пункт 195",
+      "distance": 0.61
+    },
+    {
+      "from": "Пункт 177",
+      "to": "Пункт 191",
+      "distance": 0.61
+    },
+    {
+      "from": "Пункт 010",
+      "to": "Пункт 066",
+      "distance": 0.62
+    },
+    {
+      "from": "Пункт 044",
+      "to": "Пункт 086",
+      "distance": 0.62
+    },
+    {
+      "from": "Пункт 171",
+      "to": "Пункт 190",
+      "distance": 0.63
+    },
+    {
+      "from": "Пункт 008",
+      "to": "Пункт 171",
+      "distance": 0.64
+    },
+    {
+      "from": "Пункт 021",
+      "to": "Пункт 175",
+      "distance": 0.64
+    },
+    {
+      "from": "Пункт 096",
+      "to": "Пункт 195",
+      "distance": 0.64
+    },
+    {
+      "from": "Пункт 138",
+      "to": "Пункт 181",
+      "distance": 0.64
+    },
+    {
+      "from": "Пункт 022",
+      "to": "Пункт 064",
+      "distance": 0.65
+    },
+    {
+      "from": "Пункт 159",
+      "to": "Пункт 173",
+      "distance": 0.65
+    },
+    {
+      "from": "Пункт 058",
+      "to": "Пункт 086",
+      "distance": 0.68
+    },
+    {
+      "from": "Пункт 058",
+      "to": "Пункт 100",
+      "distance": 0.68
+    },
+    {
+      "from": "Пункт 006",
+      "to": "Пункт 132",
+      "distance": 0.69
+    },
+    {
+      "from": "Пункт 103",
+      "to": "Пункт 173",
+      "distance": 0.69
+    },
+    {
+      "from": "Пункт 012",
+      "to": "Пункт 026",
+      "distance": 0.7
+    },
+    {
+      "from": "Пункт 062",
+      "to": "Пункт 126",
+      "distance": 0.7
+    },
+    {
+      "from": "Пункт 023",
+      "to": "Пункт 051",
+      "distance": 0.73
+    },
+    {
+      "from": "Пункт 076",
+      "to": "Пункт 197",
+      "distance": 0.73
+    },
+    {
+      "from": "Пункт 003",
+      "to": "Пункт 157",
+      "distance": 0.74
+    },
+    {
+      "from": "Пункт 035",
+      "to": "Пункт 189",
+      "distance": 0.74
+    },
+    {
+      "from": "Пункт 042",
+      "to": "Пункт 140",
+      "distance": 0.75
+    },
+    {
+      "from": "Пункт 026",
+      "to": "Пункт 153",
+      "distance": 0.76
+    },
+    {
+      "from": "Пункт 094",
+      "to": "Пункт 136",
+      "distance": 0.76
+    },
+    {
+      "from": "Пункт 010",
+      "to": "Пункт 122",
+      "distance": 0.77
+    },
+    {
+      "from": "Пункт 012",
+      "to": "Пункт 152",
+      "distance": 0.77
+    },
+    {
+      "from": "Пункт 112",
+      "to": "Пункт 174",
+      "distance": 0.77
+    },
+    {
+      "from": "Пункт 006",
+      "to": "Пункт 146",
+      "distance": 0.78
+    },
+    {
+      "from": "Пункт 012",
+      "to": "Пункт 124",
+      "distance": 0.78
+    },
+    {
+      "from": "Пункт 034",
+      "to": "Пункт 104",
+      "distance": 0.78
+    },
+    {
+      "from": "Пункт 041",
+      "to": "Пункт 096",
+      "distance": 0.78
+    },
+    {
+      "from": "Пункт 066",
+      "to": "Пункт 108",
+      "distance": 0.78
+    },
+    {
+      "from": "Пункт 058",
+      "to": "Пункт 114",
+      "distance": 0.8
+    },
+    {
+      "from": "Пункт 092",
+      "to": "Пункт 190",
+      "distance": 0.81
+    },
+    {
+      "from": "Пункт 009",
+      "to": "Пункт 177",
+      "distance": 0.82
+    },
+    {
+      "from": "Пункт 027",
+      "to": "Пункт 040",
+      "distance": 0.82
+    },
+    {
+      "from": "Пункт 097",
+      "to": "Пункт 153",
+      "distance": 0.82
+    },
+    {
+      "from": "Пункт 063",
+      "to": "Пункт 119",
+      "distance": 0.83
+    },
+    {
+      "from": "Пункт 067",
+      "to": "Пункт 109",
+      "distance": 0.83
+    },
+    {
+      "from": "Пункт 069",
+      "to": "Пункт 139",
+      "distance": 0.83
+    },
+    {
+      "from": "Пункт 166",
+      "to": "Пункт 194",
+      "distance": 0.83
+    },
+    {
+      "from": "Пункт 063",
+      "to": "Пункт 161",
+      "distance": 0.84
+    },
+    {
+      "from": "Пункт 070",
+      "to": "Пункт 090",
+      "distance": 0.84
+    },
+    {
+      "from": "Пункт 161",
+      "to": "Пункт 189",
+      "distance": 0.84
+    },
+    {
+      "from": "Пункт 025",
+      "to": "Пункт 137",
+      "distance": 0.85
+    },
+    {
+      "from": "Пункт 049",
+      "to": "Пункт 063",
+      "distance": 0.85
+    },
+    {
+      "from": "Пункт 027",
+      "to": "Пункт 181",
+      "distance": 0.86
+    },
+    {
+      "from": "Пункт 078",
+      "to": "Пункт 134",
+      "distance": 0.86
+    },
+    {
+      "from": "Пункт 006",
+      "to": "Пункт 090",
+      "distance": 0.87
+    },
+    {
+      "from": "Пункт 011",
+      "to": "Пункт 039",
+      "distance": 0.87
+    },
+    {
+      "from": "Пункт 044",
+      "to": "Пункт 100",
+      "distance": 0.87
+    },
+    {
+      "from": "Пункт 108",
+      "to": "Пункт 164",
+      "distance": 0.87
+    },
+    {
+      "from": "Пункт 119",
+      "to": "Пункт 189",
+      "distance": 0.87
+    },
+    {
+      "from": "Пункт 090",
+      "to": "Пункт 188",
+      "distance": 0.88
+    },
+    {
+      "from": "Пункт 006",
+      "to": "Пункт 034",
+      "distance": 0.89
+    },
+    {
+      "from": "Пункт 124",
+      "to": "Пункт 152",
+      "distance": 0.89
+    },
+    {
+      "from": "Пункт 155",
+      "to": "Пункт 169",
+      "distance": 0.89
+    },
+    {
+      "from": "Пункт 006",
+      "to": "Пункт 048",
+      "distance": 0.9
+    },
+    {
+      "from": "Пункт 023",
+      "to": "Пункт 191",
+      "distance": 0.9
+    },
+    {
+      "from": "Пункт 019",
+      "to": "Пункт 033",
+      "distance": 0.91
+    },
+    {
+      "from": "Пункт 026",
+      "to": "Пункт 152",
+      "distance": 0.91
+    },
+    {
+      "from": "Пункт 040",
+      "to": "Пункт 083",
+      "distance": 0.91
+    },
+    {
+      "from": "Пункт 134",
+      "to": "Пункт 171",
+      "distance": 0.91
+    },
+    {
+      "from": "Пункт 079",
+      "to": "Пункт 177",
+      "distance": 0.92
+    },
+    {
+      "from": "Пункт 103",
+      "to": "Пункт 145",
+      "distance": 0.92
+    },
+    {
+      "from": "Пункт 104",
+      "to": "Пункт 168",
+      "distance": 0.92
+    },
+    {
+      "from": "Пункт 115",
+      "to": "Пункт 185",
+      "distance": 0.92
+    },
+    {
+      "from": "Пункт 041",
+      "to": "Пункт 055",
+      "distance": 0.93
+    },
+    {
+      "from": "Пункт 076",
+      "to": "Пункт 140",
+      "distance": 0.93
+    },
+    {
+      "from": "Пункт 142",
+      "to": "Пункт 182",
+      "distance": 0.93
+    },
+    {
+      "from": "Пункт 027",
+      "to": "Пункт 180",
+      "distance": 0.94
+    },
+    {
+      "from": "Пункт 048",
+      "to": "Пункт 104",
+      "distance": 0.94
+    },
+    {
+      "from": "Пункт 056",
+      "to": "Пункт 182",
+      "distance": 0.95
+    },
+    {
+      "from": "Пункт 074",
+      "to": "Пункт 088",
+      "distance": 0.95
+    },
+    {
+      "from": "Пункт 104",
+      "to": "Пункт 132",
+      "distance": 0.95
+    },
+    {
+      "from": "Пункт 003",
+      "to": "Пункт 059",
+      "distance": 0.96
+    },
+    {
+      "from": "Пункт 016",
+      "to": "Пункт 114",
+      "distance": 0.96
+    },
+    {
+      "from": "Пункт 022",
+      "to": "Пункт 176",
+      "distance": 0.96
+    },
+    {
+      "from": "Пункт 070",
+      "to": "Пункт 188",
+      "distance": 0.96
+    },
+    {
+      "from": "Пункт 132",
+      "to": "Пункт 168",
+      "distance": 0.96
+    },
+    {
+      "from": "Пункт 146",
+      "to": "Пункт 174",
+      "distance": 0.96
+    },
+    {
+      "from": "Пункт 001",
+      "to": "Пункт 057",
+      "distance": 0.97
+    },
+    {
+      "from": "Пункт 069",
+      "to": "Пункт 097",
+      "distance": 0.98
+    },
+    {
+      "from": "Пункт 086",
+      "to": "Пункт 114",
+      "distance": 0.98
+    },
+    {
+      "from": "Пункт 026",
+      "to": "Пункт 041",
+      "distance": 0.99
+    },
+    {
+      "from": "Пункт 050",
+      "to": "Пункт 092",
+      "distance": 0.99
+    },
+    {
+      "from": "Пункт 069",
+      "to": "Пункт 096",
+      "distance": 0.99
+    },
+    {
+      "from": "Пункт 092",
+      "to": "Пункт 134",
+      "distance": 0.99
+    },
+    {
+      "from": "Пункт 105",
+      "to": "Пункт 161",
+      "distance": 0.99
+    },
+    {
+      "from": "Пункт 007",
+      "to": "Пункт 175",
+      "distance": 1.0
+    },
+    {
+      "from": "Пункт 001",
+      "to": "Пункт 197",
+      "distance": 1.01
+    },
+    {
+      "from": "Пункт 090",
+      "to": "Пункт 132",
+      "distance": 1.01
+    },
+    {
+      "from": "Пункт 096",
+      "to": "Пункт 139",
+      "distance": 1.01
+    },
+    {
+      "from": "Пункт 020",
+      "to": "Пункт 132",
+      "distance": 1.02
+    },
+    {
+      "from": "Пункт 014",
+      "to": "Пункт 160",
+      "distance": 1.03
+    },
+    {
+      "from": "Пункт 034",
+      "to": "Пункт 132",
+      "distance": 1.03
+    },
+    {
+      "from": "Пункт 049",
+      "to": "Пункт 119",
+      "distance": 1.03
+    },
+    {
+      "from": "Пункт 053",
+      "to": "Пункт 137",
+      "distance": 1.03
+    },
+    {
+      "from": "Пункт 071",
+      "to": "Пункт 183",
+      "distance": 1.03
+    },
+    {
+      "from": "Пункт 112",
+      "to": "Пункт 126",
+      "distance": 1.03
+    },
+    {
+      "from": "Пункт 019",
+      "to": "Пункт 159",
+      "distance": 1.04
+    },
+    {
+      "from": "Пункт 055",
+      "to": "Пункт 152",
+      "distance": 1.04
+    },
+    {
+      "from": "Пункт 091",
+      "to": "Пункт 119",
+      "distance": 1.04
+    },
+    {
+      "from": "Пункт 145",
+      "to": "Пункт 173",
+      "distance": 1.04
+    },
+    {
+      "from": "Пункт 040",
+      "to": "Пункт 167",
+      "distance": 1.05
+    },
+    {
+      "from": "Пункт 167",
+      "to": "Пункт 181",
+      "distance": 1.05
+    },
+    {
+      "from": "Пункт 168",
+      "to": "Пункт 188",
+      "distance": 1.05
+    },
+    {
+      "from": "Пункт 021",
+      "to": "Пункт 189",
+      "distance": 1.06
+    },
+    {
+      "from": "Пункт 007",
+      "to": "Пункт 105",
+      "distance": 1.07
+    },
+    {
+      "from": "Пункт 007",
+      "to": "Пункт 189",
+      "distance": 1.07
+    },
+    {
+      "from": "Пункт 010",
+      "to": "Пункт 136",
+      "distance": 1.07
+    },
+    {
+      "from": "Пункт 024",
+      "to": "Пункт 136",
+      "distance": 1.07
+    },
+    {
+      "from": "Пункт 112",
+      "to": "Пункт 160",
+      "distance": 1.07
+    },
+    {
+      "from": "Пункт 096",
+      "to": "Пункт 153",
+      "distance": 1.08
+    },
+    {
+      "from": "Пункт 162",
+      "to": "Пункт 176",
+      "distance": 1.08
+    },
+    {
+      "from": "Пункт 004",
+      "to": "Пункт 102",
+      "distance": 1.09
+    },
+    {
+      "from": "Пункт 010",
+      "to": "Пункт 164",
+      "distance": 1.09
+    },
+    {
+      "from": "Пункт 104",
+      "to": "Пункт 146",
+      "distance": 1.09
+    },
+    {
+      "from": "Пункт 157",
+      "to": "Пункт 185",
+      "distance": 1.09
+    },
+    {
+      "from": "Пункт 009",
+      "to": "Пункт 079",
+      "distance": 1.1
+    },
+    {
+      "from": "Пункт 078",
+      "to": "Пункт 101",
+      "distance": 1.1
+    },
+    {
+      "from": "Пункт 078",
+      "to": "Пункт 129",
+      "distance": 1.1
+    },
+    {
+      "from": "Пункт 090",
+      "to": "Пункт 160",
+      "distance": 1.1
+    },
+    {
+      "from": "Пункт 004",
+      "to": "Пункт 186",
+      "distance": 1.11
+    },
+    {
+      "from": "Пункт 028",
+      "to": "Пункт 042",
+      "distance": 1.11
+    },
+    {
+      "from": "Пункт 067",
+      "to": "Пункт 165",
+      "distance": 1.11
+    },
+    {
+      "from": "Пункт 083",
+      "to": "Пункт 180",
+      "distance": 1.11
+    },
+    {
+      "from": "Пункт 044",
+      "to": "Пункт 156",
+      "distance": 1.12
+    },
+    {
+      "from": "Пункт 046",
+      "to": "Пункт 102",
+      "distance": 1.12
+    },
+    {
+      "from": "Пункт 111",
+      "to": "Пункт 139",
+      "distance": 1.12
+    },
+    {
+      "from": "Пункт 035",
+      "to": "Пункт 091",
+      "distance": 1.13
+    },
+    {
+      "from": "Пункт 090",
+      "to": "Пункт 104",
+      "distance": 1.13
+    },
+    {
+      "from": "Пункт 126",
+      "to": "Пункт 132",
+      "distance": 1.13
+    },
+    {
+      "from": "Пункт 039",
+      "to": "Пункт 151",
+      "distance": 1.14
+    },
+    {
+      "from": "Пункт 094",
+      "to": "Пункт 122",
+      "distance": 1.14
+    },
+    {
+      "from": "Пункт 164",
+      "to": "Пункт 178",
+      "distance": 1.14
+    },
+    {
+      "from": "Пункт 002",
+      "to": "Пункт 184",
+      "distance": 1.15
+    },
+    {
+      "from": "Пункт 028",
+      "to": "Пункт 057",
+      "distance": 1.15
+    },
+    {
+      "from": "Пункт 051",
+      "to": "Пункт 149",
+      "distance": 1.15
+    },
+    {
+      "from": "Пункт 054",
+      "to": "Пункт 167",
+      "distance": 1.15
+    },
+    {
+      "from": "Пункт 090",
+      "to": "Пункт 174",
+      "distance": 1.15
+    },
+    {
+      "from": "Пункт 029",
+      "to": "Пункт 054",
+      "distance": 1.16
+    },
+    {
+      "from": "Пункт 041",
+      "to": "Пункт 195",
+      "distance": 1.16
+    },
+    {
+      "from": "Пункт 076",
+      "to": "Пункт 098",
+      "distance": 1.16
+    },
+    {
+      "from": "Пункт 015",
+      "to": "Пункт 141",
+      "distance": 1.17
+    },
+    {
+      "from": "Пункт 071",
+      "to": "Пункт 141",
+      "distance": 1.17
+    },
+    {
+      "from": "Пункт 097",
+      "to": "Пункт 111",
+      "distance": 1.17
+    },
+    {
+      "from": "Пункт 051",
+      "to": "Пункт 079",
+      "distance": 1.18
+    },
+    {
+      "from": "Пункт 007",
+      "to": "Пункт 049",
+      "distance": 1.19
+    },
+    {
+      "from": "Пункт 023",
+      "to": "Пункт 149",
+      "distance": 1.19
+    },
+    {
+      "from": "Пункт 037",
+      "to": "Пункт 079",
+      "distance": 1.19
+    },
+    {
+      "from": "Пункт 073",
+      "to": "Пункт 190",
+      "distance": 1.19
+    },
+    {
+      "from": "Пункт 090",
+      "to": "Пункт 126",
+      "distance": 1.19
+    },
+    {
+      "from": "Пункт 091",
+      "to": "Пункт 175",
+      "distance": 1.19
+    },
+    {
+      "from": "Пункт 079",
+      "to": "Пункт 191",
+      "distance": 1.2
+    },
+    {
+      "from": "Пункт 083",
+      "to": "Пункт 127",
+      "distance": 1.2
+    },
+    {
+      "from": "Пункт 024",
+      "to": "Пункт 038",
+      "distance": 1.21
+    },
+    {
+      "from": "Пункт 108",
+      "to": "Пункт 178",
+      "distance": 1.21
+    },
+    {
+      "from": "Пункт 007",
+      "to": "Пункт 161",
+      "distance": 1.22
+    },
+    {
+      "from": "Пункт 009",
+      "to": "Пункт 023",
+      "distance": 1.22
+    },
+    {
+      "from": "Пункт 024",
+      "to": "Пункт 094",
+      "distance": 1.22
+    },
+    {
+      "from": "Пункт 026",
+      "to": "Пункт 082",
+      "distance": 1.22
+    },
+    {
+      "from": "Пункт 059",
+      "to": "Пункт 157",
+      "distance": 1.22
+    },
+    {
+      "from": "Пункт 017",
+      "to": "Пункт 157",
+      "distance": 1.23
+    },
+    {
+      "from": "Пункт 043",
+      "to": "Пункт 141",
+      "distance": 1.23
+    },
+    {
+      "from": "Пункт 058",
+      "to": "Пункт 156",
+      "distance": 1.23
+    },
+    {
+      "from": "Пункт 097",
+      "to": "Пункт 139",
+      "distance": 1.23
+    },
+    {
+      "from": "Пункт 160",
+      "to": "Пункт 174",
+      "distance": 1.23
+    },
+    {
+      "from": "Пункт 008",
+      "to": "Пункт 050",
+      "distance": 1.24
+    },
+    {
+      "from": "Пункт 078",
+      "to": "Пункт 171",
+      "distance": 1.24
+    },
+    {
+      "from": "Пункт 096",
+      "to": "Пункт 111",
+      "distance": 1.24
+    },
+    {
+      "from": "Пункт 149",
+      "to": "Пункт 191",
+      "distance": 1.24
+    },
+    {
+      "from": "Пункт 003",
+      "to": "Пункт 017",
+      "distance": 1.25
+    },
+    {
+      "from": "Пункт 019",
+      "to": "Пункт 173",
+      "distance": 1.25
+    },
+    {
+      "from": "Пункт 065",
+      "to": "Пункт 177",
+      "distance": 1.25
+    },
+    {
+      "from": "Пункт 073",
+      "to": "Пункт 078",
+      "distance": 1.25
+    },
+    {
+      "from": "Пункт 109",
+      "to": "Пункт 137",
+      "distance": 1.25
+    },
+    {
+      "from": "Пункт 146",
+      "to": "Пункт 188",
+      "distance": 1.25
+    },
+    {
+      "from": "Пункт 019",
+      "to": "Пункт 145",
+      "distance": 1.26
+    },
+    {
+      "from": "Пункт 020",
+      "to": "Пункт 084",
+      "distance": 1.26
+    },
+    {
+      "from": "Пункт 029",
+      "to": "Пункт 071",
+      "distance": 1.26
+    },
+    {
+      "from": "Пункт 030",
+      "to": "Пункт 100",
+      "distance": 1.26
+    },
+    {
+      "from": "Пункт 070",
+      "to": "Пункт 160",
+      "distance": 1.26
+    },
+    {
+      "from": "Пункт 009",
+      "to": "Пункт 149",
+      "distance": 1.27
+    },
+    {
+      "from": "Пункт 011",
+      "to": "Пункт 025",
+      "distance": 1.27
+    },
+    {
+      "from": "Пункт 048",
+      "to": "Пункт 146",
+      "distance": 1.27
+    },
+    {
+      "from": "Пункт 055",
+      "to": "Пункт 082",
+      "distance": 1.27
+    },
+    {
+      "from": "Пункт 067",
+      "to": "Пункт 179",
+      "distance": 1.27
+    },
+    {
+      "from": "Пункт 084",
+      "to": "Пункт 174",
+      "distance": 1.27
+    },
+    {
+      "from": "Пункт 102",
+      "to": "Пункт 116",
+      "distance": 1.27
+    },
+    {
+      "from": "Пункт 137",
+      "to": "Пункт 179",
+      "distance": 1.27
+    },
+    {
+      "from": "Пункт 006",
+      "to": "Пункт 070",
+      "distance": 1.28
+    },
+    {
+      "from": "Пункт 027",
+      "to": "Пункт 138",
+      "distance": 1.28
+    },
+    {
+      "from": "Пункт 070",
+      "to": "Пункт 146",
+      "distance": 1.28
+    },
+    {
+      "from": "Пункт 108",
+      "to": "Пункт 136",
+      "distance": 1.28
+    },
+    {
+      "from": "Пункт 115",
+      "to": "Пункт 199",
+      "distance": 1.28
+    },
+    {
+      "from": "Пункт 119",
+      "to": "Пункт 175",
+      "distance": 1.28
+    },
+    {
+      "from": "Пункт 143",
+      "to": "Пункт 186",
+      "distance": 1.28
+    },
+    {
+      "from": "Пункт 002",
+      "to": "Пункт 086",
+      "distance": 1.29
+    },
+    {
+      "from": "Пункт 011",
+      "to": "Пункт 179",
+      "distance": 1.29
+    },
+    {
+      "from": "Пункт 012",
+      "to": "Пункт 153",
+      "distance": 1.29
+    },
+    {
+      "from": "Пункт 028",
+      "to": "Пункт 113",
+      "distance": 1.29
+    },
+    {
+      "from": "Пункт 112",
+      "to": "Пункт 188",
+      "distance": 1.29
+    },
+    {
+      "from": "Пункт 123",
+      "to": "Пункт 151",
+      "distance": 1.29
+    },
+    {
+      "from": "Пункт 127",
+      "to": "Пункт 167",
+      "distance": 1.29
+    },
+    {
+      "from": "Пункт 174",
+      "to": "Пункт 188",
+      "distance": 1.29
+    },
+    {
+      "from": "Пункт 015",
+      "to": "Пункт 029",
+      "distance": 1.3
+    },
+    {
+      "from": "Пункт 020",
+      "to": "Пункт 034",
+      "distance": 1.3
+    },
+    {
+      "from": "Пункт 046",
+      "to": "Пункт 088",
+      "distance": 1.3
+    },
+    {
+      "from": "Пункт 073",
+      "to": "Пункт 092",
+      "distance": 1.3
+    },
+    {
+      "from": "Пункт 081",
+      "to": "Пункт 193",
+      "distance": 1.3
+    },
+    {
+      "from": "Пункт 083",
+      "to": "Пункт 138",
+      "distance": 1.3
+    },
+    {
+      "from": "Пункт 160",
+      "to": "Пункт 168",
+      "distance": 1.3
+    },
+    {
+      "from": "Пункт 062",
+      "to": "Пункт 160",
+      "distance": 1.31
+    },
+    {
+      "from": "Пункт 106",
+      "to": "Пункт 171",
+      "distance": 1.31
+    },
+    {
+      "from": "Пункт 020",
+      "to": "Пункт 118",
+      "distance": 1.32
+    },
+    {
+      "from": "Пункт 054",
+      "to": "Пункт 083",
+      "distance": 1.32
+    },
+    {
+      "from": "Пункт 094",
+      "to": "Пункт 164",
+      "distance": 1.32
+    },
+    {
+      "from": "Пункт 132",
+      "to": "Пункт 174",
+      "distance": 1.32
+    },
+    {
+      "from": "Пункт 011",
+      "to": "Пункт 095",
+      "distance": 1.33
+    },
+    {
+      "from": "Пункт 100",
+      "to": "Пункт 114",
+      "distance": 1.33
+    },
+    {
+      "from": "Пункт 001",
+      "to": "Пункт 076",
+      "distance": 1.34
+    },
+    {
+      "from": "Пункт 008",
+      "to": "Пункт 106",
+      "distance": 1.34
+    },
+    {
+      "from": "Пункт 031",
+      "to": "Пункт 148",
+      "distance": 1.34
+    },
+    {
+      "from": "Пункт 057",
+      "to": "Пункт 140",
+      "distance": 1.34
+    },
+    {
+      "from": "Пункт 101",
+      "to": "Пункт 199",
+      "distance": 1.34
+    },
+    {
+      "from": "Пункт 168",
+      "to": "Пункт 174",
+      "distance": 1.34
+    },
+    {
+      "from": "Пункт 002",
+      "to": "Пункт 044",
+      "distance": 1.35
+    },
+    {
+      "from": "Пункт 008",
+      "to": "Пункт 078",
+      "distance": 1.35
+    },
+    {
+      "from": "Пункт 010",
+      "to": "Пункт 178",
+      "distance": 1.35
+    },
+    {
+      "from": "Пункт 030",
+      "to": "Пункт 086",
+      "distance": 1.35
+    },
+    {
+      "from": "Пункт 052",
+      "to": "Пункт 066",
+      "distance": 1.35
+    },
+    {
+      "from": "Пункт 121",
+      "to": "Пункт 149",
+      "distance": 1.35
+    },
+    {
+      "from": "Пункт 126",
+      "to": "Пункт 168",
+      "distance": 1.35
+    },
+    {
+      "from": "Пункт 170",
+      "to": "Пункт 182",
+      "distance": 1.35
+    },
+    {
+      "from": "Пункт 004",
+      "to": "Пункт 018",
+      "distance": 1.36
+    },
+    {
+      "from": "Пункт 011",
+      "to": "Пункт 151",
+      "distance": 1.36
+    },
+    {
+      "from": "Пункт 046",
+      "to": "Пункт 172",
+      "distance": 1.36
+    },
+    {
+      "from": "Пункт 071",
+      "to": "Пункт 099",
+      "distance": 1.36
+    },
+    {
+      "from": "Пункт 127",
+      "to": "Пункт 180",
+      "distance": 1.36
+    },
+    {
+      "from": "Пункт 028",
+      "to": "Пункт 084",
+      "distance": 1.37
+    },
+    {
+      "from": "Пункт 068",
+      "to": "Пункт 110",
+      "distance": 1.37
+    },
+    {
+      "from": "Пункт 070",
+      "to": "Пункт 104",
+      "distance": 1.37
+    },
+    {
+      "from": "Пункт 074",
+      "to": "Пункт 158",
+      "distance": 1.37
+    },
+    {
+      "from": "Пункт 075",
+      "to": "Пункт 145",
+      "distance": 1.37
+    },
+    {
+      "from": "Пункт 097",
+      "to": "Пункт 138",
+      "distance": 1.37
+    },
+    {
+      "from": "Пункт 027",
+      "to": "Пункт 054",
+      "distance": 1.38
+    },
+    {
+      "from": "Пункт 028",
+      "to": "Пункт 197",
+      "distance": 1.38
+    },
+    {
+      "from": "Пункт 071",
+      "to": "Пункт 085",
+      "distance": 1.38
+    },
+    {
+      "from": "Пункт 007",
+      "to": "Пункт 035",
+      "distance": 1.39
+    },
+    {
+      "from": "Пункт 011",
+      "to": "Пункт 067",
+      "distance": 1.39
+    },
+    {
+      "from": "Пункт 066",
+      "to": "Пункт 122",
+      "distance": 1.39
+    },
+    {
+      "from": "Пункт 072",
+      "to": "Пункт 142",
+      "distance": 1.39
+    },
+    {
+      "from": "Пункт 116",
+      "to": "Пункт 144",
+      "distance": 1.39
+    },
+    {
+      "from": "Пункт 153",
+      "to": "Пункт 195",
+      "distance": 1.39
+    },
+    {
+      "from": "Пункт 014",
+      "to": "Пункт 090",
+      "distance": 1.4
+    },
+    {
+      "from": "Пункт 039",
+      "to": "Пункт 179",
+      "distance": 1.4
+    },
+    {
+      "from": "Пункт 049",
+      "to": "Пункт 161",
+      "distance": 1.4
+    },
+    {
+      "from": "Пункт 073",
+      "to": "Пункт 129",
+      "distance": 1.4
+    },
+    {
+      "from": "Пункт 134",
+      "to": "Пункт 148",
+      "distance": 1.4
+    },
+    {
+      "from": "Пункт 146",
+      "to": "Пункт 160",
+      "distance": 1.4
+    },
+    {
+      "from": "Пункт 013",
+      "to": "Пункт 181",
+      "distance": 1.41
+    },
+    {
+      "from": "Пункт 015",
+      "to": "Пункт 085",
+      "distance": 1.41
+    },
+    {
+      "from": "Пункт 015",
+      "to": "Пункт 099",
+      "distance": 1.41
+    },
+    {
+      "from": "Пункт 021",
+      "to": "Пункт 091",
+      "distance": 1.41
+    },
+    {
+      "from": "Пункт 026",
+      "to": "Пункт 124",
+      "distance": 1.41
+    },
+    {
+      "from": "Пункт 050",
+      "to": "Пункт 171",
+      "distance": 1.41
+    },
+    {
+      "from": "Пункт 055",
+      "to": "Пункт 124",
+      "distance": 1.41
+    },
+    {
+      "from": "Пункт 002",
+      "to": "Пункт 016",
+      "distance": 1.42
+    },
+    {
+      "from": "Пункт 013",
+      "to": "Пункт 083",
+      "distance": 1.42
+    },
+    {
+      "from": "Пункт 016",
+      "to": "Пункт 030",
+      "distance": 1.42
+    },
+    {
+      "from": "Пункт 018",
+      "to": "Пункт 130",
+      "distance": 1.42
+    },
+    {
+      "from": "Пункт 062",
+      "to": "Пункт 084",
+      "distance": 1.42
+    },
+    {
+      "from": "Пункт 004",
+      "to": "Пункт 074",
+      "distance": 1.43
+    },
+    {
+      "from": "Пункт 032",
+      "to": "Пункт 074",
+      "distance": 1.43
+    },
+    {
+      "from": "Пункт 040",
+      "to": "Пункт 096",
+      "distance": 1.43
+    },
+    {
+      "from": "Пункт 052",
+      "to": "Пункт 136",
+      "distance": 1.44
+    },
+    {
+      "from": "Пункт 087",
+      "to": "Пункт 101",
+      "distance": 1.44
+    },
+    {
+      "from": "Пункт 135",
+      "to": "Пункт 163",
+      "distance": 1.44
+    },
+    {
+      "from": "Пункт 062",
+      "to": "Пункт 146",
+      "distance": 1.45
+    },
+    {
+      "from": "Пункт 086",
+      "to": "Пункт 198",
+      "distance": 1.45
+    },
+    {
+      "from": "Пункт 138",
+      "to": "Пункт 139",
+      "distance": 1.45
+    },
+    {
+      "from": "Пункт 007",
+      "to": "Пункт 063",
+      "distance": 1.46
+    },
+    {
+      "from": "Пункт 011",
+      "to": "Пункт 165",
+      "distance": 1.46
+    },
+    {
+      "from": "Пункт 014",
+      "to": "Пункт 168",
+      "distance": 1.46
+    },
+    {
+      "from": "Пункт 018",
+      "to": "Пункт 032",
+      "distance": 1.46
+    },
+    {
+      "from": "Пункт 027",
+      "to": "Пункт 127",
+      "distance": 1.46
+    },
+    {
+      "from": "Пункт 059",
+      "to": "Пункт 115",
+      "distance": 1.46
+    },
+    {
+      "from": "Пункт 109",
+      "to": "Пункт 165",
+      "distance": 1.46
+    },
+    {
+      "from": "Пункт 161",
+      "to": "Пункт 175",
+      "distance": 1.46
+    },
+    {
+      "from": "Пункт 008",
+      "to": "Пункт 073",
+      "distance": 1.47
+    },
+    {
+      "from": "Пункт 032",
+      "to": "Пункт 088",
+      "distance": 1.47
+    },
+    {
+      "from": "Пункт 032",
+      "to": "Пункт 130",
+      "distance": 1.47
+    },
+    {
+      "from": "Пункт 062",
+      "to": "Пункт 188",
+      "distance": 1.47
+    },
+    {
+      "from": "Пункт 113",
+      "to": "Пункт 140",
+      "distance": 1.47
+    },
+    {
+      "from": "Пункт 121",
+      "to": "Пункт 163",
+      "distance": 1.47
+    },
+    {
+      "from": "Пункт 126",
+      "to": "Пункт 160",
+      "distance": 1.47
+    },
+    {
+      "from": "Пункт 004",
+      "to": "Пункт 060",
+      "distance": 1.48
+    },
+    {
+      "from": "Пункт 004",
+      "to": "Пункт 116",
+      "distance": 1.48
+    },
+    {
+      "from": "Пункт 016",
+      "to": "Пункт 198",
+      "distance": 1.48
+    },
+    {
+      "from": "Пункт 023",
+      "to": "Пункт 079",
+      "distance": 1.48
+    },
+    {
+      "from": "Пункт 055",
+      "to": "Пункт 097",
+      "distance": 1.48
+    },
+    {
+      "from": "Пункт 069",
+      "to": "Пункт 125",
+      "distance": 1.48
+    },
+    {
+      "from": "Пункт 157",
+      "to": "Пункт 199",
+      "distance": 1.48
+    },
+    {
+      "from": "Пункт 007",
+      "to": "Пункт 091",
+      "distance": 1.49
+    },
+    {
+      "from": "Пункт 034",
+      "to": "Пункт 146",
+      "distance": 1.49
+    },
+    {
+      "from": "Пункт 041",
+      "to": "Пункт 069",
+      "distance": 1.49
+    },
+    {
+      "from": "Пункт 048",
+      "to": "Пункт 168",
+      "distance": 1.49
+    },
+    {
+      "from": "Пункт 050",
+      "to": "Пункт 162",
+      "distance": 1.49
+    },
+    {
+      "from": "Пункт 126",
+      "to": "Пункт 188",
+      "distance": 1.49
+    },
+    {
+      "from": "Пункт 131",
+      "to": "Пункт 145",
+      "distance": 1.49
+    },
+    {
+      "from": "Пункт 051",
+      "to": "Пункт 065",
+      "distance": 1.5
+    },
+    {
+      "from": "Пункт 073",
+      "to": "Пункт 134",
+      "distance": 1.5
+    },
+    {
+      "from": "Пункт 085",
+      "to": "Пункт 183",
+      "distance": 1.5
+    },
+    {
+      "from": "Пункт 125",
+      "to": "Пункт 195",
+      "distance": 1.5
+    },
+    {
+      "from": "Пункт 129",
+      "to": "Пункт 148",
+      "distance": 1.5
+    },
+    {
+      "from": "Пункт 038",
+      "to": "Пункт 192",
+      "distance": 1.51
+    },
+    {
+      "from": "Пункт 056",
+      "to": "Пункт 142",
+      "distance": 1.51
+    },
+    {
+      "from": "Пункт 066",
+      "to": "Пункт 164",
+      "distance": 1.51
+    },
+    {
+      "from": "Пункт 138",
+      "to": "Пункт 167",
+      "distance": 1.51
+    },
+    {
+      "from": "Пункт 152",
+      "to": "Пункт 166",
+      "distance": 1.51
+    },
+    {
+      "from": "Пункт 037",
+      "to": "Пункт 107",
+      "distance": 1.52
+    },
+    {
+      "from": "Пункт 084",
+      "to": "Пункт 132",
+      "distance": 1.52
+    },
+    {
+      "from": "Пункт 148",
+      "to": "Пункт 190",
+      "distance": 1.52
+    },
+    {
+      "from": "Пункт 011",
+      "to": "Пункт 053",
+      "distance": 1.53
+    },
+    {
+      "from": "Пункт 035",
+      "to": "Пункт 119",
+      "distance": 1.53
+    },
+    {
+      "from": "Пункт 072",
+      "to": "Пункт 114",
+      "distance": 1.53
+    },
+    {
+      "from": "Пункт 004",
+      "to": "Пункт 046",
+      "distance": 1.54
+    },
+    {
+      "from": "Пункт 017",
+      "to": "Пункт 185",
+      "distance": 1.54
+    },
+    {
+      "from": "Пункт 026",
+      "to": "Пункт 097",
+      "distance": 1.54
+    },
+    {
+      "from": "Пункт 042",
+      "to": "Пункт 076",
+      "distance": 1.54
+    },
+    {
+      "from": "Пункт 082",
+      "to": "Пункт 166",
+      "distance": 1.54
+    },
+    {
+      "from": "Пункт 088",
+      "to": "Пункт 116",
+      "distance": 1.54
+    },
+    {
+      "from": "Пункт 001",
+      "to": "Пункт 029",
+      "distance": 1.55
+    },
+    {
+      "from": "Пункт 041",
+      "to": "Пункт 138",
+      "distance": 1.55
+    },
+    {
+      "from": "Пункт 063",
+      "to": "Пункт 091",
+      "distance": 1.55
+    },
+    {
+      "from": "Пункт 068",
+      "to": "Пункт 152",
+      "distance": 1.55
+    },
+    {
+      "from": "Пункт 116",
+      "to": "Пункт 158",
+      "distance": 1.55
+    },
+    {
+      "from": "Пункт 020",
+      "to": "Пункт 146",
+      "distance": 1.56
+    },
+    {
+      "from": "Пункт 034",
+      "to": "Пункт 168",
+      "distance": 1.56
+    },
+    {
+      "from": "Пункт 052",
+      "to": "Пункт 094",
+      "distance": 1.56
+    },
+    {
+      "from": "Пункт 078",
+      "to": "Пункт 092",
+      "distance": 1.56
+    },
+    {
+      "from": "Пункт 105",
+      "to": "Пункт 189",
+      "distance": 1.56
+    },
+    {
+      "from": "Пункт 001",
+      "to": "Пункт 013",
+      "distance": 1.57
+    },
+    {
+      "from": "Пункт 012",
+      "to": "Пункт 041",
+      "distance": 1.57
+    },
+    {
+      "from": "Пункт 042",
+      "to": "Пункт 182",
+      "distance": 1.57
+    },
+    {
+      "from": "Пункт 057",
+      "to": "Пункт 098",
+      "distance": 1.57
+    },
+    {
+      "from": "Пункт 010",
+      "to": "Пункт 024",
+      "distance": 1.58
+    },
+    {
+      "from": "Пункт 035",
+      "to": "Пункт 161",
+      "distance": 1.58
+    },
+    {
+      "from": "Пункт 062",
+      "to": "Пункт 090",
+      "distance": 1.58
+    },
+    {
+      "from": "Пункт 120",
+      "to": "Пункт 176",
+      "distance": 1.58
+    },
+    {
+      "from": "Пункт 018",
+      "to": "Пункт 060",
+      "distance": 1.59
+    },
+    {
+      "from": "Пункт 043",
+      "to": "Пункт 169",
+      "distance": 1.59
+    },
+    {
+      "from": "Пункт 065",
+      "to": "Пункт 149",
+      "distance": 1.59
+    },
+    {
+      "from": "Пункт 006",
+      "to": "Пункт 020",
+      "distance": 1.6
+    },
+    {
+      "from": "Пункт 008",
+      "to": "Пункт 022",
+      "distance": 1.6
+    },
+    {
+      "from": "Пункт 056",
+      "to": "Пункт 062",
+      "distance": 1.6
+    },
+    {
+      "from": "Пункт 060",
+      "to": "Пункт 172",
+      "distance": 1.6
+    },
+    {
+      "from": "Пункт 076",
+      "to": "Пункт 084",
+      "distance": 1.6
+    },
+    {
+      "from": "Пункт 096",
+      "to": "Пункт 125",
+      "distance": 1.6
+    },
+    {
+      "from": "Пункт 142",
+      "to": "Пункт 170",
+      "distance": 1.6
+    },
+    {
+      "from": "Пункт 032",
+      "to": "Пункт 046",
+      "distance": 1.61
+    },
+    {
+      "from": "Пункт 032",
+      "to": "Пункт 116",
+      "distance": 1.61
+    },
+    {
+      "from": "Пункт 037",
+      "to": "Пункт 177",
+      "distance": 1.61
+    },
+    {
+      "from": "Пункт 048",
+      "to": "Пункт 090",
+      "distance": 1.61
+    },
+    {
+      "from": "Пункт 079",
+      "to": "Пункт 121",
+      "distance": 1.61
+    },
+    {
+      "from": "Пункт 084",
+      "to": "Пункт 197",
+      "distance": 1.61
+    },
+    {
+      "from": "Пункт 041",
+      "to": "Пункт 111",
+      "distance": 1.62
+    },
+    {
+      "from": "Пункт 045",
+      "to": "Пункт 129",
+      "distance": 1.62
+    },
+    {
+      "from": "Пункт 063",
+      "to": "Пункт 189",
+      "distance": 1.62
+    },
+    {
+      "from": "Пункт 077",
+      "to": "Пункт 091",
+      "distance": 1.62
+    },
+    {
+      "from": "Пункт 080",
+      "to": "Пункт 178",
+      "distance": 1.62
+    },
+    {
+      "from": "Пункт 099",
+      "to": "Пункт 127",
+      "distance": 1.62
+    },
+    {
+      "from": "Пункт 112",
+      "to": "Пункт 146",
+      "distance": 1.62
+    },
+    {
+      "from": "Пункт 125",
+      "to": "Пункт 138",
+      "distance": 1.62
+    },
+    {
+      "from": "Пункт 005",
+      "to": "Пункт 047",
+      "distance": 1.63
+    },
+    {
+      "from": "Пункт 006",
+      "to": "Пункт 126",
+      "distance": 1.63
+    },
+    {
+      "from": "Пункт 020",
+      "to": "Пункт 126",
+      "distance": 1.63
+    },
+    {
+      "from": "Пункт 021",
+      "to": "Пункт 147",
+      "distance": 1.63
+    },
+    {
+      "from": "Пункт 090",
+      "to": "Пункт 112",
+      "distance": 1.63
+    },
+    {
+      "from": "Пункт 140",
+      "to": "Пункт 197",
+      "distance": 1.63
+    },
+    {
+      "from": "Пункт 007",
+      "to": "Пункт 021",
+      "distance": 1.64
+    },
+    {
+      "from": "Пункт 032",
+      "to": "Пункт 143",
+      "distance": 1.64
+    },
+    {
+      "from": "Пункт 035",
+      "to": "Пункт 147",
+      "distance": 1.64
+    },
+    {
+      "from": "Пункт 092",
+      "to": "Пункт 162",
+      "distance": 1.64
+    },
+    {
+      "from": "Пункт 138",
+      "to": "Пункт 195",
+      "distance": 1.64
+    }
+  ],
+  "coordinates": {
+    "НП №1 (Склад)": {
+      "lat": 49.818754,
+      "lon": 23.92141,
+      "address": "вул. Городоцька, 359 (вантажний хаб)"
+    },
+    "Пункт 001": {
+      "lat": 49.829712,
+      "lon": 24.028611,
+      "address": "район Центр, ділянка #1"
+    },
+    "Пункт 002": {
+      "lat": 49.792378,
+      "lon": 24.07584,
+      "address": "район Сихів, ділянка #2"
+    },
+    "Пункт 003": {
+      "lat": 49.861284,
+      "lon": 23.922825,
+      "address": "район Рясне, ділянка #3"
+    },
+    "Пункт 004": {
+      "lat": 49.850733,
+      "lon": 23.958989,
+      "address": "район Левандівка, ділянка #4"
+    },
+    "Пункт 005": {
+      "lat": 49.887068,
+      "lon": 24.033104,
+      "address": "район Збоїща, ділянка #5"
+    },
+    "Пункт 006": {
+      "lat": 49.844377,
+      "lon": 24.076297,
+      "address": "район Личаків, ділянка #6"
+    },
+    "Пункт 007": {
+      "lat": 49.822033,
+      "lon": 24.135807,
+      "address": "район Винники, ділянка #7"
+    },
+    "Пункт 008": {
+      "lat": 49.893678,
+      "lon": 23.953025,
+      "address": "район Брюховичі, ділянка #8"
+    },
+    "Пункт 009": {
+      "lat": 49.885544,
+      "lon": 24.101937,
+      "address": "район Дубляни, ділянка #9"
+    },
+    "Пункт 010": {
+      "lat": 49.772389,
+      "lon": 23.97585,
+      "address": "район Сокільники, ділянка #10"
+    },
+    "Пункт 011": {
+      "lat": 49.757926,
+      "lon": 24.022893,
+      "address": "район Солонка, ділянка #11"
+    },
+    "Пункт 012": {
+      "lat": 49.803227,
+      "lon": 23.976567,
+      "address": "район Кульпарків, ділянка #12"
+    },
+    "Пункт 013": {
+      "lat": 49.819257,
+      "lon": 24.02189,
+      "address": "район Наукова, ділянка #13"
+    },
+    "Пункт 014": {
+      "lat": 49.834764,
+      "lon": 24.093985,
+      "address": "район Пасічна, ділянка #14"
+    },
+    "Пункт 015": {
+      "lat": 49.842335,
+      "lon": 24.009858,
+      "address": "район Центр, ділянка #15"
+    },
+    "Пункт 016": {
+      "lat": 49.786893,
+      "lon": 24.062528,
+      "address": "район Сихів, ділянка #16"
+    },
+    "Пункт 017": {
+      "lat": 49.867348,
+      "lon": 23.933128,
+      "address": "район Рясне, ділянка #17"
+    },
+    "Пункт 018": {
+      "lat": 49.859547,
+      "lon": 23.965475,
+      "address": "район Левандівка, ділянка #18"
+    },
+    "Пункт 019": {
+      "lat": 49.880478,
+      "lon": 24.010089,
+      "address": "район Збоїща, ділянка #19"
+    },
+    "Пункт 020": {
+      "lat": 49.843748,
+      "lon": 24.058496,
+      "address": "район Личаків, ділянка #20"
+    },
+    "Пункт 021": {
+      "lat": 49.811511,
+      "lon": 24.127546,
+      "address": "район Винники, ділянка #21"
+    },
+    "Пункт 022": {
+      "lat": 49.904743,
+      "lon": 23.947932,
+      "address": "район Брюховичі, ділянка #22"
+    },
+    "Пункт 023": {
+      "lat": 49.885726,
+      "lon": 24.08828,
+      "address": "район Дубляни, ділянка #23"
+    },
+    "Пункт 024": {
+      "lat": 49.782005,
+      "lon": 23.966407,
+      "address": "район Сокільники, ділянка #24"
+    },
+    "Пункт 025": {
+      "lat": 49.751713,
+      "lon": 24.033337,
+      "address": "район Солонка, ділянка #25"
+    },
+    "Пункт 026": {
+      "lat": 49.804777,
+      "lon": 23.983979,
+      "address": "район Кульпарків, ділянка #26"
+    },
+    "Пункт 027": {
+      "lat": 49.817539,
+      "lon": 24.002084,
+      "address": "район Наукова, ділянка #27"
+    },
+    "Пункт 028": {
+      "lat": 49.825576,
+      "lon": 24.051117,
+      "address": "район Пасічна, ділянка #28"
+    },
+    "Пункт 029": {
+      "lat": 49.833085,
+      "lon": 24.012176,
+      "address": "район Центр, ділянка #29"
+    },
+    "Пункт 030": {
+      "lat": 49.777564,
+      "lon": 24.069005,
+      "address": "район Сихів, ділянка #30"
+    },
+    "Пункт 031": {
+      "lat": 49.886378,
+      "lon": 23.917513,
+      "address": "район Рясне, ділянка #31"
+    },
+    "Пункт 032": {
+      "lat": 49.851414,
+      "lon": 23.955182,
+      "address": "район Левандівка, ділянка #32"
+    },
+    "Пункт 033": {
+      "lat": 49.877428,
+      "lon": 24.019073,
+      "address": "район Збоїща, ділянка #33"
+    },
+    "Пункт 034": {
+      "lat": 49.849349,
+      "lon": 24.070074,
+      "address": "район Личаків, ділянка #34"
+    },
+    "Пункт 035": {
+      "lat": 49.812617,
+      "lon": 24.130654,
+      "address": "район Винники, ділянка #35"
+    },
+    "Пункт 036": {
+      "lat": 49.915743,
+      "lon": 23.969438,
+      "address": "район Брюховичі, ділянка #36"
+    },
+    "Пункт 037": {
+      "lat": 49.89946,
+      "lon": 24.090631,
+      "address": "район Дубляни, ділянка #37"
+    },
+    "Пункт 038": {
+      "lat": 49.779432,
+      "lon": 23.953536,
+      "address": "район Сокільники, ділянка #38"
+    },
+    "Пункт 039": {
+      "lat": 49.761594,
+      "lon": 24.015084,
+      "address": "район Солонка, ділянка #39"
+    },
+    "Пункт 040": {
+      "lat": 49.811825,
+      "lon": 24.004416,
+      "address": "район Кульпарків, ділянка #40"
+    },
+    "Пункт 041": {
+      "lat": 49.801758,
+      "lon": 23.993952,
+      "address": "район Наукова, ділянка #41"
+    },
+    "Пункт 042": {
+      "lat": 49.817609,
+      "lon": 24.051457,
+      "address": "район Пасічна, ділянка #42"
+    },
+    "Пункт 043": {
+      "lat": 49.846881,
+      "lon": 24.03278,
+      "address": "район Центр, ділянка #43"
+    },
+    "Пункт 044": {
+      "lat": 49.790663,
+      "lon": 24.061007,
+      "address": "район Сихів, ділянка #44"
+    },
+    "Пункт 045": {
+      "lat": 49.873665,
+      "lon": 23.953546,
+      "address": "район Рясне, ділянка #45"
+    },
+    "Пункт 046": {
+      "lat": 49.839824,
+      "lon": 23.955865,
+      "address": "район Левандівка, ділянка #46"
+    },
+    "Пункт 047": {
+      "lat": 49.878361,
+      "lon": 24.045352,
+      "address": "район Збоїща, ділянка #47"
+    },
+    "Пункт 048": {
+      "lat": 49.846855,
+      "lon": 24.067045,
+      "address": "район Личаків, ділянка #48"
+    },
+    "Пункт 049": {
+      "lat": 49.827033,
+      "lon": 24.146582,
+      "address": "район Винники, ділянка #49"
+    },
+    "Пункт 050": {
+      "lat": 49.896133,
+      "lon": 23.96634,
+      "address": "район Брюховичі, ділянка #50"
+    },
+    "Пункт 051": {
+      "lat": 49.885148,
+      "lon": 24.096331,
+      "address": "район Дубляни, ділянка #51"
+    },
+    "Пункт 052": {
+      "lat": 49.783123,
+      "lon": 23.962668,
+      "address": "район Сокільники, ділянка #52"
+    },
+    "Пункт 053": {
+      "lat": 49.750493,
+      "lon": 24.035472,
+      "address": "район Солонка, ділянка #53"
+    },
+    "Пункт 054": {
+      "lat": 49.827453,
+      "lon": 24.002567,
+      "address": "район Кульпарків, ділянка #54"
+    },
+    "Пункт 055": {
+      "lat": 49.803233,
+      "lon": 23.983829,
+      "address": "район Наукова, ділянка #55"
+    },
+    "Пункт 056": {
+      "lat": 49.817527,
+      "lon": 24.071931,
+      "address": "район Пасічна, ділянка #56"
+    },
+    "Пункт 057": {
+      "lat": 49.828993,
+      "lon": 24.039392,
+      "address": "район Центр, ділянка #57"
+    },
+    "Пункт 058": {
+      "lat": 49.789162,
+      "lon": 24.057773,
+      "address": "район Сихів, ділянка #58"
+    },
+    "Пункт 059": {
+      "lat": 49.858449,
+      "lon": 23.913009,
+      "address": "район Рясне, ділянка #59"
+    },
+    "Пункт 060": {
+      "lat": 49.85008,
+      "lon": 23.975516,
+      "address": "район Левандівка, ділянка #60"
+    },
+    "Пункт 061": {
+      "lat": 49.864658,
+      "lon": 24.043926,
+      "address": "район Збоїща, ділянка #61"
+    },
+    "Пункт 062": {
+      "lat": 49.828931,
+      "lon": 24.069827,
+      "address": "район Личаків, ділянка #62"
+    },
+    "Пункт 063": {
+      "lat": 49.822059,
+      "lon": 24.15208,
+      "address": "район Винники, ділянка #63"
+    },
+    "Пункт 064": {
+      "lat": 49.907391,
+      "lon": 23.953958,
+      "address": "район Брюховичі, ділянка #64"
+    },
+    "Пункт 065": {
+      "lat": 49.886952,
+      "lon": 24.079791,
+      "address": "район Дубляни, ділянка #65"
+    },
+    "Пункт 066": {
+      "lat": 49.776658,
+      "lon": 23.973859,
+      "address": "район Сокільники, ділянка #66"
+    },
+    "Пункт 067": {
+      "lat": 49.766398,
+      "lon": 24.014648,
+      "address": "район Солонка, ділянка #67"
+    },
+    "Пункт 068": {
+      "lat": 49.819555,
+      "lon": 23.971434,
+      "address": "район Кульпарків, ділянка #68"
+    },
+    "Пункт 069": {
+      "lat": 49.795034,
+      "lon": 24.006869,
+      "address": "район Наукова, ділянка #69"
+    },
+    "Пункт 070": {
+      "lat": 49.839665,
+      "lon": 24.088544,
+      "address": "район Пасічна, ділянка #70"
+    },
+    "Пункт 071": {
+      "lat": 49.842051,
+      "lon": 24.010215,
+      "address": "район Центр, ділянка #71"
+    },
+    "Пункт 072": {
+      "lat": 49.797394,
+      "lon": 24.079142,
+      "address": "район Сихів, ділянка #72"
+    },
+    "Пункт 073": {
+      "lat": 49.88307,
+      "lon": 23.953261,
+      "address": "район Рясне, ділянка #73"
+    },
+    "Пункт 074": {
+      "lat": 49.841292,
+      "lon": 23.95263,
+      "address": "район Левандівка, ділянка #74"
+    },
+    "Пункт 075": {
+      "lat": 49.887856,
+      "lon": 24.031881,
+      "address": "район Збоїща, ділянка #75"
+    },
+    "Пункт 076": {
+      "lat": 49.827294,
+      "lon": 24.043122,
+      "address": "район Личаків, ділянка #76"
+    },
+    "Пункт 077": {
+      "lat": 49.801396,
+      "lon": 24.149062,
+      "address": "район Винники, ділянка #77"
+    },
+    "Пункт 078": {
+      "lat": 49.887644,
+      "lon": 23.941269,
+      "address": "район Брюховичі, ділянка #78"
+    },
+    "Пункт 079": {
+      "lat": 49.893309,
+      "lon": 24.099859,
+      "address": "район Дубляни, ділянка #79"
+    },
+    "Пункт 080": {
+      "lat": 49.758825,
+      "lon": 23.962457,
+      "address": "район Сокільники, ділянка #80"
+    },
+    "Пункт 081": {
+      "lat": 49.746488,
+      "lon": 24.006362,
+      "address": "район Солонка, ділянка #81"
+    },
+    "Пункт 082": {
+      "lat": 49.806933,
+      "lon": 23.97084,
+      "address": "район Кульпарків, ділянка #82"
+    },
+    "Пункт 083": {
+      "lat": 49.818261,
+      "lon": 24.006151,
+      "address": "район Наукова, ділянка #83"
+    },
+    "Пункт 084": {
+      "lat": 49.834758,
+      "lon": 24.056771,
+      "address": "район Пасічна, ділянка #84"
+    },
+    "Пункт 085": {
+      "lat": 49.842528,
+      "lon": 24.025579,
+      "address": "район Центр, ділянка #85"
+    },
+    "Пункт 086": {
+      "lat": 49.786765,
+      "lon": 24.064322,
+      "address": "район Сихів, ділянка #86"
+    },
+    "Пункт 087": {
+      "lat": 49.879712,
+      "lon": 23.916058,
+      "address": "район Рясне, ділянка #87"
+    },
+    "Пункт 088": {
+      "lat": 49.844273,
+      "lon": 23.943102,
+      "address": "район Левандівка, ділянка #88"
+    },
+    "Пункт 089": {
+      "lat": 49.891487,
+      "lon": 24.01099,
+      "address": "район Збоїща, ділянка #89"
+    },
+    "Пункт 090": {
+      "lat": 49.838433,
+      "lon": 24.079415,
+      "address": "район Личаків, ділянка #90"
+    },
+    "Пункт 091": {
+      "lat": 49.812458,
+      "lon": 24.143207,
+      "address": "район Винники, ділянка #91"
+    },
+    "Пункт 092": {
+      "lat": 49.892033,
+      "lon": 23.957282,
+      "address": "район Брюховичі, ділянка #92"
+    },
+    "Пункт 093": {
+      "lat": 49.91009,
+      "lon": 24.071682,
+      "address": "район Дубляни, ділянка #93"
+    },
+    "Пункт 094": {
+      "lat": 49.774958,
+      "lon": 23.974558,
+      "address": "район Сокільники, ділянка #94"
+    },
+    "Пункт 095": {
+      "lat": 49.752539,
+      "lon": 24.03509,
+      "address": "район Солонка, ділянка #95"
+    },
+    "Пункт 096": {
+      "lat": 49.801633,
+      "lon": 24.002652,
+      "address": "район Кульпарків, ділянка #96"
+    },
+    "Пункт 097": {
+      "lat": 49.800379,
+      "lon": 23.999716,
+      "address": "район Наукова, ділянка #97"
+    },
+    "Пункт 098": {
+      "lat": 49.822251,
+      "lon": 24.053461,
+      "address": "район Пасічна, ділянка #98"
+    },
+    "Пункт 099": {
+      "lat": 49.835657,
+      "lon": 24.021639,
+      "address": "район Центр, ділянка #99"
+    },
+    "Пункт 100": {
+      "lat": 49.78443,
+      "lon": 24.059895,
+      "address": "район Сихів, ділянка #100"
+    },
+    "Пункт 101": {
+      "lat": 49.882968,
+      "lon": 23.931292,
+      "address": "район Рясне, ділянка #101"
+    },
+    "Пункт 102": {
+      "lat": 49.846466,
+      "lon": 23.948835,
+      "address": "район Левандівка, ділянка #102"
+    },
+    "Пункт 103": {
+      "lat": 49.877426,
+      "lon": 24.014285,
+      "address": "район Збоїща, ділянка #103"
+    },
+    "Пункт 104": {
+      "lat": 49.846491,
+      "lon": 24.077555,
+      "address": "район Личаків, ділянка #104"
+    },
+    "Пункт 105": {
+      "lat": 49.824117,
+      "lon": 24.147306,
+      "address": "район Винники, ділянка #105"
+    },
+    "Пункт 106": {
+      "lat": 49.893403,
+      "lon": 23.967962,
+      "address": "район Брюховичі, ділянка #106"
+    },
+    "Пункт 107": {
+      "lat": 49.910116,
+      "lon": 24.09441,
+      "address": "район Дубляни, ділянка #107"
+    },
+    "Пункт 108": {
+      "lat": 49.771056,
+      "lon": 23.974466,
+      "address": "район Сокільники, ділянка #108"
+    },
+    "Пункт 109": {
+      "lat": 49.763184,
+      "lon": 24.022498,
+      "address": "район Солонка, ділянка #109"
+    },
+    "Пункт 110": {
+      "lat": 49.827258,
+      "lon": 23.980986,
+      "address": "район Кульпарків, ділянка #110"
+    },
+    "Пункт 111": {
+      "lat": 49.792916,
+      "lon": 24.005728,
+      "address": "район Наукова, ділянка #111"
+    },
+    "Пункт 112": {
+      "lat": 49.827315,
+      "lon": 24.073689,
+      "address": "район Пасічна, ділянка #112"
+    },
+    "Пункт 113": {
+      "lat": 49.82941,
+      "lon": 24.038005,
+      "address": "район Центр, ділянка #113"
+    },
+    "Пункт 114": {
+      "lat": 49.793786,
+      "lon": 24.062994,
+      "address": "район Сихів, ділянка #114"
+    },
+    "Пункт 115": {
+      "lat": 49.864862,
+      "lon": 23.925967,
+      "address": "район Рясне, ділянка #115"
+    },
+    "Пункт 116": {
+      "lat": 49.840079,
+      "lon": 23.958952,
+      "address": "район Левандівка, ділянка #116"
+    },
+    "Пункт 117": {
+      "lat": 49.865247,
+      "lon": 24.020603,
+      "address": "район Збоїща, ділянка #117"
+    },
+    "Пункт 118": {
+      "lat": 49.851556,
+      "lon": 24.050036,
+      "address": "район Личаків, ділянка #118"
+    },
+    "Пункт 119": {
+      "lat": 49.819906,
+      "lon": 24.143401,
+      "address": "район Винники, ділянка #119"
+    },
+    "Пункт 120": {
+      "lat": 49.909115,
+      "lon": 23.934162,
+      "address": "район Брюховичі, ділянка #120"
+    },
+    "Пункт 121": {
+      "lat": 49.902163,
+      "lon": 24.088292,
+      "address": "район Дубляни, ділянка #121"
+    },
+    "Пункт 122": {
+      "lat": 49.766857,
+      "lon": 23.976845,
+      "address": "район Сокільники, ділянка #122"
+    },
+    "Пункт 123": {
+      "lat": 49.745313,
+      "lon": 24.006842,
+      "address": "район Солонка, ділянка #123"
+    },
+    "Пункт 124": {
+      "lat": 49.804847,
+      "lon": 23.968267,
+      "address": "район Кульпарків, ділянка #124"
+    },
+    "Пункт 125": {
+      "lat": 49.801073,
+      "lon": 24.020514,
+      "address": "район Наукова, ділянка #125"
+    },
+    "Пункт 126": {
+      "lat": 49.833857,
+      "lon": 24.068239,
+      "address": "район Пасічна, ділянка #126"
+    },
+    "Пункт 127": {
+      "lat": 49.826394,
+      "lon": 24.010744,
+      "address": "район Центр, ділянка #127"
+    },
+    "Пункт 128": {
+      "lat": 49.776735,
+      "lon": 24.043413,
+      "address": "район Сихів, ділянка #128"
+    },
+    "Пункт 129": {
+      "lat": 49.879946,
+      "lon": 23.938365,
+      "address": "район Рясне, ділянка #129"
+    },
+    "Пункт 130": {
+      "lat": 49.861456,
+      "lon": 23.949914,
+      "address": "район Левандівка, ділянка #130"
+    },
+    "Пункт 131": {
+      "lat": 49.886952,
+      "lon": 24.035719,
+      "address": "район Збоїща, ділянка #131"
+    },
+    "Пункт 132": {
+      "lat": 49.841951,
+      "lon": 24.069566,
+      "address": "район Личаків, ділянка #132"
+    },
+    "Пункт 133": {
+      "lat": 49.827592,
+      "lon": 24.123907,
+      "address": "район Винники, ділянка #133"
+    },
+    "Пункт 134": {
+      "lat": 49.8929,
+      "lon": 23.946357,
+      "address": "район Брюховичі, ділянка #134"
+    },
+    "Пункт 135": {
+      "lat": 49.913332,
+      "lon": 24.10465,
+      "address": "район Дубляни, ділянка #135"
+    },
+    "Пункт 136": {
+      "lat": 49.779967,
+      "lon": 23.977897,
+      "address": "район Сокільники, ділянка #136"
+    },
+    "Пункт 137": {
+      "lat": 49.757805,
+      "lon": 24.033644,
+      "address": "район Солонка, ділянка #137"
+    },
+    "Пункт 138": {
+      "lat": 49.80895,
+      "lon": 24.007171,
+      "address": "район Кульпарків, ділянка #138"
+    },
+    "Пункт 139": {
+      "lat": 49.799302,
+      "lon": 24.013357,
+      "address": "район Наукова, ділянка #139"
+    },
+    "Пункт 140": {
+      "lat": 49.822976,
+      "lon": 24.051041,
+      "address": "район Пасічна, ділянка #140"
+    },
+    "Пункт 141": {
+      "lat": 49.84815,
+      "lon": 24.01924,
+      "address": "район Центр, ділянка #141"
+    },
+    "Пункт 142": {
+      "lat": 49.806665,
+      "lon": 24.073193,
+      "address": "район Сихів, ділянка #142"
+    },
+    "Пункт 143": {
+      "lat": 49.861914,
+      "lon": 23.946787,
+      "address": "район Рясне, ділянка #143"
+    },
+    "Пункт 144": {
+      "lat": 49.841704,
+      "lon": 23.97423,
+      "address": "район Левандівка, ділянка #144"
+    },
+    "Пункт 145": {
+      "lat": 49.879349,
+      "lon": 24.024069,
+      "address": "район Збоїща, ділянка #145"
+    },
+    "Пункт 146": {
+      "lat": 49.838948,
+      "lon": 24.074254,
+      "address": "район Личаків, ділянка #146"
+    },
+    "Пункт 147": {
+      "lat": 49.801603,
+      "lon": 24.137235,
+      "address": "район Винники, ділянка #147"
+    },
+    "Пункт 148": {
+      "lat": 49.889785,
+      "lon": 23.93153,
+      "address": "район Брюховичі, ділянка #148"
+    },
+    "Пункт 149": {
+      "lat": 49.893329,
+      "lon": 24.094507,
+      "address": "район Дубляни, ділянка #149"
+    },
+    "Пункт 150": {
+      "lat": 49.778986,
+      "lon": 23.941267,
+      "address": "район Сокільники, ділянка #150"
+    },
+    "Пункт 151": {
+      "lat": 49.7545,
+      "lon": 24.008663,
+      "address": "район Солонка, ділянка #151"
+    },
+    "Пункт 152": {
+      "lat": 49.808791,
+      "lon": 23.976029,
+      "address": "район Кульпарків, ділянка #152"
+    },
+    "Пункт 153": {
+      "lat": 49.801372,
+      "lon": 23.990661,
+      "address": "район Наукова, ділянка #153"
+    },
+    "Пункт 154": {
+      "lat": 49.813007,
+      "lon": 24.073889,
+      "address": "район Пасічна, ділянка #154"
+    },
+    "Пункт 155": {
+      "lat": 49.84707,
+      "lon": 24.047625,
+      "address": "район Центр, ділянка #155"
+    },
+    "Пункт 156": {
+      "lat": 49.79788,
+      "lon": 24.055462,
+      "address": "район Сихів, ділянка #156"
+    },
+    "Пункт 157": {
+      "lat": 49.866159,
+      "lon": 23.919498,
+      "address": "район Рясне, ділянка #157"
+    },
+    "Пункт 158": {
+      "lat": 49.832248,
+      "lon": 23.946681,
+      "address": "район Левандівка, ділянка #158"
+    },
+    "Пункт 159": {
+      "lat": 49.877323,
+      "lon": 24.020608,
+      "address": "район Збоїща, ділянка #159"
+    },
+    "Пункт 160": {
+      "lat": 49.831072,
+      "lon": 24.084046,
+      "address": "район Личаків, ділянка #160"
+    },
+    "Пункт 161": {
+      "lat": 49.816997,
+      "lon": 24.14694,
+      "address": "район Винники, ділянка #161"
+    },
+    "Пункт 162": {
+      "lat": 49.903695,
+      "lon": 23.954609,
+      "address": "район Брюховичі, ділянка #162"
+    },
+    "Пункт 163": {
+      "lat": 49.912762,
+      "lon": 24.088618,
+      "address": "район Дубляни, ділянка #163"
+    },
+    "Пункт 164": {
+      "lat": 49.766487,
+      "lon": 23.967852,
+      "address": "район Сокільники, ділянка #164"
+    },
+    "Пункт 165": {
+      "lat": 49.760145,
+      "lon": 24.00697,
+      "address": "район Солонка, ділянка #165"
+    },
+    "Пункт 166": {
+      "lat": 49.817552,
+      "lon": 23.966002,
+      "address": "район Кульпарків, ділянка #166"
+    },
+    "Пункт 167": {
+      "lat": 49.8192,
+      "lon": 24.001704,
+      "address": "район Наукова, ділянка #167"
+    },
+    "Пункт 168": {
+      "lat": 49.840046,
+      "lon": 24.079882,
+      "address": "район Пасічна, ділянка #168"
+    },
+    "Пункт 169": {
+      "lat": 49.853487,
+      "lon": 24.047298,
+      "address": "район Центр, ділянка #169"
+    },
+    "Пункт 170": {
+      "lat": 49.804993,
+      "lon": 24.055559,
+      "address": "район Сихів, ділянка #170"
+    },
+    "Пункт 171": {
+      "lat": 49.889237,
+      "lon": 23.954844,
+      "address": "район Рясне, ділянка #171"
+    },
+    "Пункт 172": {
+      "lat": 49.83894,
+      "lon": 23.970978,
+      "address": "район Левандівка, ділянка #172"
+    },
+    "Пункт 173": {
+      "lat": 49.872998,
+      "lon": 24.017843,
+      "address": "район Збоїща, ділянка #173"
+    },
+    "Пункт 174": {
+      "lat": 49.832491,
+      "lon": 24.070529,
+      "address": "район Личаків, ділянка #174"
+    },
+    "Пункт 175": {
+      "lat": 49.815561,
+      "lon": 24.130859,
+      "address": "район Винники, ділянка #175"
+    },
+    "Пункт 176": {
+      "lat": 49.911236,
+      "lon": 23.951546,
+      "address": "район Брюховичі, ділянка #176"
+    },
+    "Пункт 177": {
+      "lat": 49.888013,
+      "lon": 24.093633,
+      "address": "район Дубляни, ділянка #177"
+    },
+    "Пункт 178": {
+      "lat": 49.762921,
+      "lon": 23.979327,
+      "address": "район Сокільники, ділянка #178"
+    },
+    "Пункт 179": {
+      "lat": 49.766414,
+      "lon": 24.028805,
+      "address": "район Солонка, ділянка #179"
+    },
+    "Пункт 180": {
+      "lat": 49.823222,
+      "lon": 23.996403,
+      "address": "район Кульпарків, ділянка #180"
+    },
+    "Пункт 181": {
+      "lat": 49.813352,
+      "lon": 24.009121,
+      "address": "район Наукова, ділянка #181"
+    },
+    "Пункт 182": {
+      "lat": 49.811695,
+      "lon": 24.066403,
+      "address": "район Пасічна, ділянка #182"
+    },
+    "Пункт 183": {
+      "lat": 49.849292,
+      "lon": 24.01257,
+      "address": "район Центр, ділянка #183"
+    },
+    "Пункт 184": {
+      "lat": 49.799665,
+      "lon": 24.081948,
+      "address": "район Сихів, ділянка #184"
+    },
+    "Пункт 185": {
+      "lat": 49.858587,
+      "lon": 23.922553,
+      "address": "район Рясне, ділянка #185"
+    },
+    "Пункт 186": {
+      "lat": 49.858659,
+      "lon": 23.960125,
+      "address": "район Левандівка, ділянка #186"
+    },
+    "Пункт 187": {
+      "lat": 49.880324,
+      "lon": 24.051044,
+      "address": "район Збоїща, ділянка #187"
+    },
+    "Пункт 188": {
+      "lat": 49.833179,
+      "lon": 24.084878,
+      "address": "район Личаків, ділянка #188"
+    },
+    "Пункт 189": {
+      "lat": 49.814531,
+      "lon": 24.138338,
+      "address": "район Винники, ділянка #189"
+    },
+    "Пункт 190": {
+      "lat": 49.891057,
+      "lon": 23.948386,
+      "address": "район Брюховичі, ділянка #190"
+    },
+    "Пункт 191": {
+      "lat": 49.884737,
+      "lon": 24.098233,
+      "address": "район Дубляни, ділянка #191"
+    },
+    "Пункт 192": {
+      "lat": 49.768676,
+      "lon": 23.951504,
+      "address": "район Сокільники, ділянка #192"
+    },
+    "Пункт 193": {
+      "lat": 49.742,
+      "lon": 24.01908,
+      "address": "район Солонка, ділянка #193"
+    },
+    "Пункт 194": {
+      "lat": 49.821692,
+      "lon": 23.972637,
+      "address": "район Кульпарків, ділянка #194"
+    },
+    "Пункт 195": {
+      "lat": 49.797273,
+      "lon": 24.004811,
+      "address": "район Наукова, ділянка #195"
+    },
+    "Пункт 196": {
+      "lat": 49.820431,
+      "lon": 24.092801,
+      "address": "район Пасічна, ділянка #196"
+    },
+    "Пункт 197": {
+      "lat": 49.831938,
+      "lon": 24.039368,
+      "address": "район Центр, ділянка #197"
+    },
+    "Пункт 198": {
+      "lat": 49.776302,
+      "lon": 24.064662,
+      "address": "район Сихів, ділянка #198"
+    },
+    "Пункт 199": {
+      "lat": 49.87336,
+      "lon": 23.931597,
+      "address": "район Рясне, ділянка #199"
+    }
+  }
+}

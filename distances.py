@@ -24,8 +24,9 @@ def build_graph(data):
         add_point(start)
         add_point(finish)
 
-        graph[start][finish] = distance
-        graph[finish][start] = distance
+        if finish not in graph[start] or distance < graph[start][finish]:
+            graph[start][finish] = distance
+            graph[finish][start] = distance
 
     return graph
 

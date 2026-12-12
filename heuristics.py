@@ -13,7 +13,7 @@ ANT_PARAMS = {
 
 
 def _route_length(dist, route):
-    """Сума довжин ребер маршруту за матрицею dist (int)."""
+    """Сума довжин ребер маршруту за матрицею dist (int або float)."""
     return sum(dist[a][b] for a, b in zip(route, route[1:]))
 
 
@@ -37,8 +37,16 @@ def solve_route_nn(dist, depot, stops):
     return route, _route_length(dist, route)
 
 
-def solve_route_ant(dist, depot, stops):
+def solve_route_ant(dist, depot, stops, params=None):
     """Мурашиний алгоритм (Ant System). Повертає (route, length)."""
+    p = {**ANT_PARAMS, **(params or {})}
+    if p["n_ants"] < 1:
+        raise ValueError("Кількість мурах (n_ants) має бути >= 1.")
+    if p["n_iterations"] < 1:
+        raise ValueError("Кількість ітерацій (n_iterations) має бути >= 1.")
+    if not (0 <= p["rho"] < 1):
+        raise ValueError("Коефіцієнт випаровування (rho) має бути в діапазоні [0, 1).")
+
     if not stops:
         return [depot, depot], 0
 
@@ -47,13 +55,12 @@ def solve_route_ant(dist, depot, stops):
     if len(stops) == 1 or best_len == 0:
         return best_route, best_len
 
-    p = ANT_PARAMS
     rng = random.Random(p["seed"])
 
     nodes = [depot] + list(stops)    # індекс 0 = склад
     n = len(nodes)
     d = [[dist[a][b] for b in nodes] for a in nodes]
-    eta = [[0.0 if i == j else 1.0 / max(d[i][j], 0.5) for j in range(n)]
+    eta = [[0.0 if i == j else 1.0 / max(d[i][j], 1e-9) for j in range(n)]
            for i in range(n)]
     tau = [[1.0 / best_len] * n for _ in range(n)]
     best_idx = [nodes.index(v) for v in best_route]
@@ -90,7 +97,7 @@ def solve_route_ant(dist, depot, stops):
                 tau[b][a] += add
 
     route = [nodes[i] for i in best_idx]
-    return route, int(best_len)
+    return route, best_len
 
 
 if __name__ == '__main__':

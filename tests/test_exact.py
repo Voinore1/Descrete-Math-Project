@@ -1,4 +1,10 @@
+import sys
 import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from exact import (
     route_length,
@@ -7,8 +13,6 @@ from exact import (
     solve_route_heldkarp,
 )
 
-# Приклад з угоди команди: після Дейкстри з доріг S-A=4, S-B=2, A-B=1,
-# A-C=5, B-C=8 виходить така повна таблиця відстаней.
 EXAMPLE_DIST = {
     "S": {"S": 0, "A": 3, "B": 2, "C": 8},
     "A": {"S": 3, "A": 0, "B": 1, "C": 5},
@@ -40,12 +44,14 @@ def make_dist(n_stops, seed):
     return dist, names[1:]
 
 
-def check_route(dist, depot, stops, route, length):
+def is_valid_route(dist, depot, stops, route, length):
     """Перевіряє, що маршрут допустимий і довжина пораховано правильно."""
-    assert route[0] == depot
-    assert route[-1] == depot
-    assert sorted(route[1:-1]) == sorted(stops)   # кожна зупинка рівно раз
-    assert length == route_length(dist, route)
+    return (
+        route[0] == depot
+        and route[-1] == depot
+        and sorted(route[1:-1]) == sorted(stops)
+        and length == route_length(dist, route)
+    )
 
 
 def raises_value_error(solver, dist, depot, stops):
@@ -58,23 +64,36 @@ def raises_value_error(solver, dist, depot, stops):
 
 
 def test_example_length_is_16():
+    """
+    >>> test_example_length_is_16()
+    True
+    """
     for solver in ALL_SOLVERS:
         route, length = solver(EXAMPLE_DIST, "S", ["A", "B", "C"])
-        assert length == 16
-        check_route(EXAMPLE_DIST, "S", ["A", "B", "C"], route, length)
+        if length != 16 or not is_valid_route(EXAMPLE_DIST, "S", ["A", "B", "C"], route, length):
+            return False
+    return True
 
 
 def test_no_stops():
-    for solver in ALL_SOLVERS:
-        assert solver(EXAMPLE_DIST, "S", []) == (["S", "S"], 0)
+    """
+    >>> [solver(EXAMPLE_DIST, "S", []) for solver in ALL_SOLVERS]
+    [(['S', 'S'], 0), (['S', 'S'], 0), (['S', 'S'], 0)]
+    """
 
 
 def test_one_stop():
-    for solver in ALL_SOLVERS:
-        assert solver(EXAMPLE_DIST, "S", ["C"]) == (["S", "C", "S"], 16)
+    """
+    >>> [solver(EXAMPLE_DIST, "S", ["C"]) for solver in ALL_SOLVERS]
+    [(['S', 'C', 'S'], 16), (['S', 'C', 'S'], 16), (['S', 'C', 'S'], 16)]
+    """
 
 
 def test_brute_and_heldkarp_give_same_length():
+    """
+    >>> test_brute_and_heldkarp_give_same_length()
+    True
+    """
     # Маршрути можуть відрізнятись (оптимальних буває кілька),
     # тому порівнюємо тільки довжини.
     for n_stops in range(1, 8):
@@ -82,37 +101,56 @@ def test_brute_and_heldkarp_give_same_length():
             dist, stops = make_dist(n_stops, seed)
             route1, length1 = solve_route_brute(dist, "S", stops)
             route2, length2 = solve_route_heldkarp(dist, "S", stops)
-            assert length1 == length2
-            check_route(dist, "S", stops, route1, length1)
-            check_route(dist, "S", stops, route2, length2)
+            if length1 != length2:
+                return False
+            if not is_valid_route(dist, "S", stops, route1, length1):
+                return False
+            if not is_valid_route(dist, "S", stops, route2, length2):
+                return False
+    return True
 
 
 def test_exact_works_for_9_stops():
+    """
+    >>> test_exact_works_for_9_stops()
+    True
+    """
     dist, stops = make_dist(9, 1)
     route, length = solve_route_exact(dist, "S", stops)
-    check_route(dist, "S", stops, route, length)
-    assert length == solve_route_heldkarp(dist, "S", stops)[1]
+    return (
+        is_valid_route(dist, "S", stops, route, length)
+        and length == solve_route_heldkarp(dist, "S", stops)[1]
+    )
 
 
-def test_brute_rejects_more_than_8_stops():
-    dist, stops = make_dist(9, 0)
-    assert raises_value_error(solve_route_brute, dist, "S", stops)
-
-
-def test_heldkarp_rejects_more_than_12_stops():
-    dist, stops = make_dist(13, 0)
-    assert raises_value_error(solve_route_heldkarp, dist, "S", stops)
-
-
-def test_exact_rejects_more_than_12_stops():
-    dist, stops = make_dist(13, 0)
-    assert raises_value_error(solve_route_exact, dist, "S", stops)
+def test_limits_reject_too_many_stops():
+    """
+    >>> dist9, stops9 = make_dist(9, 0)
+    >>> raises_value_error(solve_route_brute, dist9, "S", stops9)
+    True
+    >>> dist13, stops13 = make_dist(13, 0)
+    >>> raises_value_error(solve_route_heldkarp, dist13, "S", stops13)
+    True
+    >>> raises_value_error(solve_route_exact, dist13, "S", stops13)
+    True
+    """
 
 
 def test_twelve_stops_under_3_seconds():
+    """
+    >>> test_twelve_stops_under_3_seconds()
+    True
+    """
     dist, stops = make_dist(12, 7)
     start = time.time()
     route, length = solve_route_exact(dist, "S", stops)
     elapsed = time.time() - start
-    check_route(dist, "S", stops, route, length)
-    assert elapsed < 3
+    return is_valid_route(dist, "S", stops, route, length) and elapsed < 3
+
+
+if __name__ == "__main__":
+    import doctest
+
+    result = doctest.testmod(verbose=True)
+    if result.failed > 0:
+        sys.exit(1)
