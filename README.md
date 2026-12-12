@@ -53,6 +53,7 @@
 ```bash
 git clone https://github.com/Voinore1/Descrete-Math-Project
 cd Descrete-Math-Project
+pip install -r requirements.txt
 ```
 
 ## Запуск
@@ -62,6 +63,9 @@ cd Descrete-Math-Project
 ```bash
 # WIP
 # python main.py <шлях_до_файлу> --algorithm <назва>
+
+# Запуск бенчмарку (таблиця + графік benchmark_results.png)
+python benchmark.py
 ```
 
 Орієнтовні значення `--algorithm` (остаточні назви уточнюються в коді): `brute`, `heldkarp`, `nn`, `ant`.
@@ -119,11 +123,11 @@ pytest
 - [x] CLI
 - [x] Валідатор
 - [ ] Простий розподіл замовлень
-- [ ] Точні алгоритми
-- [ ] Прім і нижня межа
+- [x] Точні алгоритми
+- [x] Прім і нижня межа
 - [ ] Найближчий сусід і мурашиний алгоритм
 - [ ] Візуалізація
-- [ ] Бенчмарк
+- [x] Бенчмарк
 
 ## Висновки
 
