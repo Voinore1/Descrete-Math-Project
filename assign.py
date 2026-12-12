@@ -70,7 +70,225 @@ def assign_greedy(
     return (orders_per_truck, failed_loads)
 
 
-def get_destinations_one_truck(all_orders: list[Order], order_per_truck: list[int]) -> list[str]:
+######### clark-wright algo
+
+
+def build_indexed_data(
+    dist: Dist,
+    warehouse: str,
+    all_orders: list[Order],
+    orders_ind: list[int],
+) -> tuple[list[list[float]], list[int]]:
+    """
+    Переводить словник відстаней та замовлення у прості списки за індексами:
+    Індекс 0 — склад, індекси 1..k — пункти призначення для кожного замовлення з orders_ind
+
+    Повертає (dist_matrix, weights):
+    dist_matrix[u][v]: відстань між точкою u та точкою v
+    weights[u]: вага замовлення u
+        weights[0] = 0
+    """
+
+    points_names = [warehouse] + [all_orders[ind][0] for ind in orders_ind]
+    weights = [0] + [all_orders[ind][1] for ind in orders_ind]
+
+    n = len(points_names)
+    dist_matrix = []
+    for u in range(n):
+        row = []
+        for v in range(n):
+            curr_d = dist[points_names[u]][points_names[v]]
+            row.append(curr_d)
+        dist_matrix.append(row)
+    return (dist_matrix, weights)
+
+
+def calc_savings(dist_matrix: list[list[float]]) -> list[tuple[float, int, int]]:
+    """
+    Повертає список економій на маршруті
+    """
+    savings = []
+    n = len(dist_matrix)
+    for i in range(1, n):
+        for j in range(i + 1, n):
+            s = dist_matrix[0][i] + dist_matrix[0][j] - dist_matrix[i][j]
+            savings.append((s, i, j))
+    return sorted(savings, reverse=True)
+
+
+def assign_groups_greedy(
+    group_weights: list[int], truck_capacities: list[int]
+) -> tuple[list[list[int]], list[int]]:
+    """
+    Розподіл груп по вантажівках за вагою
+    >>> assign_groups_greedy([6, 4, 10], [10, 10])
+    ([[2], [0, 1]], [])
+    >>> assign_groups_greedy([6, 6, 8], [10, 10])
+    ([[2], [0]], [1])
+    """
+    groups_ind = list(range(len(group_weights)))
+    sorted_groups_ind = sorted(groups_ind, key=lambda i: group_weights[i], reverse=True)
+    # group inds sorted by weight
+
+    load_caps = [0] * len(truck_capacities)
+    orders_per_truck = [[] for _ in truck_capacities]
+    failed_loads = []
+
+    for i in sorted_groups_ind:
+        is_placed = False
+        for j, max_truck_cap in enumerate(truck_capacities):
+            if group_weights[i] + load_caps[j] <= max_truck_cap:
+                load_caps[j] += group_weights[i]
+                orders_per_truck[j].append(i)
+                is_placed = True
+                break
+        if not is_placed:
+            failed_loads.append(i)
+
+    return (orders_per_truck, failed_loads)
+
+
+def can_fit_trucks(
+    group_weights: list[int],
+    truck_capacities: list[int],
+) -> bool:
+    """
+    Перевірка чи можемо розподілити товариз груп по вантажівках
+    Використовує assign_greedy
+    """
+    _, failed_loads = assign_groups_greedy(group_weights, truck_capacities)
+    return not failed_loads
+
+
+def find_route(v: int, routes: list[list[int]]) -> int:
+    """
+    Повертає індекс групи шляху в якій знаходиться замовлення v.
+    Якщо замовлення не розподілено, то повертає -1
+    """
+    for ind_route, one_route in enumerate(routes):
+        if v in one_route:
+            return ind_route
+    return -1
+
+
+def check_is_end_point(v: int, route_ind: int, routes: list[list[int]]) -> int:
+    """
+    Повертає 1 якщо v на початку маршруту, -1 якщо на кінці, 0 якщо всередині.
+    """
+    if routes[route_ind][0] == v:
+        return 1
+    if routes[route_ind][-1] == v:
+        return -1
+    return 0
+
+
+def get_route_weight(route: list[int], weights: list[int]) -> int:
+    """
+    Загальна вага групи замовлень.
+    """
+    group_weight = 0
+    for v in route:
+        group_weight += weights[v]
+    return group_weight
+
+
+def get_new_weights(
+    route_i, route_j, routes: list[list[int]], weights: list[int]
+) -> tuple[int, list[int]]:
+    """
+    Ваги груп після злиття route_i і route_j.
+    Повертає (merged_weight, other_weights): вага склеєної групи та ваги всіх інших груп.
+    """
+    merged_weight = 0
+    for v in routes[route_i] + routes[route_j]:
+        merged_weight += weights[v]
+
+    other_weights = []
+    for k, one_route in enumerate(routes):
+        if k not in (route_i, route_j):
+            other_weights.append(get_route_weight(one_route, weights))
+    return merged_weight, other_weights
+
+
+def assign_clark_wright(
+    dist: Dist,
+    warehouse: str,
+    all_orders: list[Order],
+    orders_ind: list[int],
+    truck_capacities: list[int],
+) -> tuple[list[list[int]], list[int]]:
+    """
+    Розподіл замовлень з економіями Кларка-Райта. Покращений жадібний алгоритм.
+    """
+    dist_matrix, weights = build_indexed_data(dist, warehouse, all_orders, orders_ind)
+    savings = calc_savings(dist_matrix)
+    routes = [[v] for v in range(1, len(weights))]
+
+    for _, i, j in savings:
+        route_i = find_route(i, routes)
+        route_j = find_route(j, routes)
+        if route_i == route_j:
+            continue
+        # can be equal if previously merged
+
+        end_i = check_is_end_point(i, route_i, routes)
+        end_j = check_is_end_point(j, route_j, routes)
+
+        if end_i * end_j == 0:
+            continue  # someone is in the midle of the route
+
+        # consider merging i and j into one path
+        merged_weight, other_weights = get_new_weights(
+            route_i, route_j, routes, weights
+        )
+        if not can_fit_trucks(other_weights + [merged_weight], truck_capacities):
+            continue
+
+        if end_i == 1:
+            routes[route_i].reverse()
+        if end_j == -1:
+            routes[route_j].reverse()
+        merged_route = routes[route_i] + routes[route_j]
+
+        # get new routes when 2 of them are merged
+        new_routes = []
+        for k, one_route in enumerate(routes):
+            if k not in (route_i, route_j):
+                new_routes.append(one_route)
+        new_routes.append(merged_route)
+        routes = new_routes
+
+    # assigning groups in trucks
+    group_weights = [get_route_weight(one_route, weights) for one_route in routes]
+
+    groups_per_truck, _ = assign_groups_greedy(group_weights, truck_capacities)
+
+    orders_per_truck = [[] for _ in truck_capacities]
+    for ind_truck, group_inds in enumerate(groups_per_truck):
+        for ind_of_group in group_inds:
+            for v in routes[ind_of_group]:
+                orders_per_truck[ind_truck].append(
+                    orders_ind[v - 1]
+                )  # cuz warehouse was 0th ind
+    placed_orders = []
+    for one_order_lst in orders_per_truck:
+        one_order_lst.sort()
+        placed_orders.extend(one_order_lst)
+
+    # failed loads are unassigned as in greedy version
+    # for quicker check I need placed_orders (which are in orders per truck)
+
+    failed_loads = []
+    for ind in orders_ind:
+        if ind not in placed_orders:
+            failed_loads.append(ind)
+
+    return (orders_per_truck, failed_loads)
+
+
+def get_destinations_one_truck(
+    all_orders: list[Order], order_per_truck: list[int]
+) -> list[str]:
     """
     Повертає відсортовані адреси, куди має заїхати одна вантажівка, щоб доставити
     замовлення зі своєї групи. Якщо кілька замовлень їдуть в одну адресу,
@@ -91,13 +309,8 @@ def get_destinations_one_truck(all_orders: list[Order], order_per_truck: list[in
     return sorted(destinations)
 
 
-### чи передаємо max stops?
-### вага float чи int
-
 def plan_delivery(
-    data: dict,
-    dist: Dist,
-    build_route: RouteBuilder
+    data: dict, dist: Dist, build_route: RouteBuilder, using_clark_wright: bool
 ) -> tuple[dict[int, list[int]], dict[int, list[str]], dict[int, int], list[int]]:
     """
     Розподіляє замовлення по вантажівках і будує маршрут кожної вантажівки.
@@ -141,8 +354,17 @@ def plan_delivery(
     all_orders = [(order["destination"], order["weight"]) for order in data["orders"]]
     truck_capacities = [truck["capacity"] for truck in data["trucks"]]
 
-    okay_orders_ind, too_heavy_orders_ind = split_too_heavy(all_orders, truck_capacities)
-    orders_per_truck, failed_loads = assign_greedy(all_orders, okay_orders_ind, truck_capacities)
+    okay_orders_ind, too_heavy_orders_ind = split_too_heavy(
+        all_orders, truck_capacities
+    )
+    if using_clark_wright:
+        orders_per_truck, failed_loads = assign_clark_wright(
+            dist, warehouse, all_orders, okay_orders_ind, truck_capacities
+        )
+    else:
+        orders_per_truck, failed_loads = assign_greedy(
+            all_orders, okay_orders_ind, truck_capacities
+        )
 
     truck_order_ids = {}
     truck_routes = {}
