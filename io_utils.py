@@ -1,6 +1,19 @@
 """Читання та проста перевірка вхідних даних."""
 
 import json
+import math
+
+from distances import build_graph, dijkstra
+
+
+def is_name(value):
+    """Непорожній рядок без пробілів на початку та в кінці."""
+    return isinstance(value, str) and value != "" and value == value.strip()
+
+
+def is_positive_number(value):
+    """Додатне скінченне число (не bool, не NaN, не Infinity)."""
+    return type(value) in (int, float) and math.isfinite(value) and value > 0
 
 
 def read_input(file_path):
@@ -30,7 +43,7 @@ def validate_input(data):
         if field not in data:
             return "У файлі немає обов'язкового поля: " + field
 
-    if not isinstance(data["warehouse"], str) or data["warehouse"] == "":
+    if not is_name(data["warehouse"]):
         return "Назва складу має бути непорожнім рядком."
 
     if not isinstance(data["trucks"], list) or len(data["trucks"]) == 0:
@@ -48,7 +61,7 @@ def validate_input(data):
             return "Кожна вантажівка має бути записана як об'єкт."
         if "id" not in truck or "capacity" not in truck:
             return "У кожної вантажівки мають бути id та capacity."
-        if not isinstance(truck["capacity"], (int, float)) or truck["capacity"] <= 0:
+        if not is_positive_number(truck["capacity"]):
             return "Вантажопідйомність має бути додатним числом."
         if truck["id"] in truck_ids:
             return "Ідентифікатори вантажівок мають бути різними."
@@ -60,9 +73,9 @@ def validate_input(data):
             return "Кожне замовлення має бути записане як об'єкт."
         if "id" not in order or "destination" not in order or "weight" not in order:
             return "У кожного замовлення мають бути id, destination та weight."
-        if not isinstance(order["destination"], str) or order["destination"] == "":
+        if not is_name(order["destination"]):
             return "Пункт призначення має бути непорожнім рядком."
-        if not isinstance(order["weight"], (int, float)) or order["weight"] <= 0:
+        if not is_positive_number(order["weight"]):
             return "Вага замовлення має бути додатним числом."
         if order["id"] in order_ids:
             return "Ідентифікатори замовлень мають бути різними."
@@ -73,11 +86,17 @@ def validate_input(data):
             return "Кожна дорога має бути записана як об'єкт."
         if "from" not in road or "to" not in road or "distance" not in road:
             return "У кожної дороги мають бути from, to та distance."
-        if not isinstance(road["from"], str) or not isinstance(road["to"], str):
-            return "Назви пунктів на дорозі мають бути рядками."
+        if not is_name(road["from"]) or not is_name(road["to"]):
+            return "Назви пунктів мають бути непорожніми рядками без зайвих пробілів."
         if road["from"] == road["to"]:
             return "Дорога не може з'єднувати пункт із самим собою."
-        if not isinstance(road["distance"], (int, float)) or road["distance"] <= 0:
-            return "Відстань дороги має бути додатним числом."
+        if type(road["distance"]) is not int or road["distance"] <= 0:
+            return "Відстань дороги має бути цілим додатним числом."
+
+    graph = build_graph(data)
+    reached = dijkstra(graph, data["warehouse"])
+    for point in reached:
+        if reached[point] == math.inf:
+            return "Немає шляху від складу до пункту: " + point
 
     return ""
